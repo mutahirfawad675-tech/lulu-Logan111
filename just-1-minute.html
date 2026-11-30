@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Just 1 Minute | Mountain House &amp; Tracy Real Estate | Just 1 Real Estate</title>
-  <meta name="description" content="Your one-minute read on what's happening in Mountain House, Tracy, Dublin and our local market — from Lulu Logan, REALTOR®, Just 1 Real Estate.">
+  <meta name="description" content="Your one-minute read on what's happening in Mountain House, Tracy, Dublin and our local market â€” from Lulu Logan, REALTORÂ®, Just 1 Real Estate.">
   
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="images/card-logo.jpg">
@@ -203,15 +203,17 @@
       top: 0;
       left: 0;
       width: 100%;
-      height: 90px;
+      height: 115px;
       z-index: 1000;
       transition: background-color 0.3s ease, height 0.3s ease, box-shadow 0.3s ease;
       background-color: transparent;
+      padding: 16px 0;
     }
 
     #global-navbar.scrolled {
       background-color: var(--white);
-      height: 80px;
+      height: 90px;
+      padding: 10px 0;
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
     }
 
@@ -228,7 +230,7 @@
     .nav-group {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 34px;
       list-style: none;
     }
 
@@ -238,9 +240,9 @@
 
     .nav-link {
       font-family: var(--body-font);
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 500;
-      letter-spacing: 1.5px;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--white);
       display: flex;
@@ -316,10 +318,14 @@
     }
 
     .nav-logo-wrap img {
-      height: 48px;
+      height: 82px;
       width: auto;
       object-fit: contain;
-      transition: opacity 0.3s ease;
+      transition: height 0.3s ease, opacity 0.3s ease;
+    }
+
+    #global-navbar.scrolled .nav-logo-wrap img {
+      height: 60px;
     }
 
     .logo-dark {
@@ -1056,7 +1062,7 @@
             <a href="just-1-network.html" class="link main-nav">Media</a>
             <div class="sub-nav">
               <ul>
-                <li><a href="just-1-network.html#channel" class="link sub-nav-link">The Just 1™ Channel</a></li>
+                <li><a href="just-1-network.html#channel" class="link sub-nav-link">The Just 1â„¢ Channel</a></li>
                 <li><a href="just-1-network.html#podcast" class="link sub-nav-link">Podcast</a></li>
                 <li><a href="just-1-network.html#press" class="link sub-nav-link">Press</a></li>
               </ul>
@@ -1162,7 +1168,7 @@
       <h1 class="hero-title">JUST 1 MINUTE</h1>
       <p class="hero-description">
         Your one-minute read on what's happening in Mountain House, Tracy, Dublin and<br>
-        our local market — from Lulu Logan, REALTOR&reg;, Just 1 Real Estate.
+        our local market â€” from Lulu Logan, REALTOR&reg;, Just 1 Real Estate.
       </p>
     </div>
   </section>
@@ -1513,21 +1519,30 @@
       });
     });
 
-    // Instagram Feed 2-Slide Carousel Controller
+    // Instagram Feed 3-Slide Carousel Controller
     const feedTrack = document.getElementById('feedTrack');
     const feedPrevBtn = document.getElementById('feedPrevBtn');
     const feedNextBtn = document.getElementById('feedNextBtn');
     let currentFeedSlide = 0;
+    const totalFeedSlides = 3;
 
     function updateFeedSlider() {
       if (feedTrack) {
-        feedTrack.style.transform = currentFeedSlide === 0 ? 'translateX(0%)' : 'translateX(-50%)';
+        const offset = currentFeedSlide * (100 / totalFeedSlides);
+        feedTrack.style.transform = 	ranslateX(-%);
       }
     }
 
     if (feedNextBtn) {
       feedNextBtn.addEventListener('click', () => {
-        currentFeedSlide = (currentFeedSlide + 1) % 2;
+        currentFeedSlide = (currentFeedSlide + 1) % totalFeedSlides;
+        updateFeedSlider();
+      });
+    }
+
+    if (feedPrevBtn) {
+      feedPrevBtn.addEventListener('click', () => {
+        currentFeedSlide = (currentFeedSlide - 1 + totalFeedSlides) % totalFeedSlides;
         updateFeedSlider();
       });
     }
@@ -1541,3 +1556,4 @@
   </script>
 </body>
 </html>
+
