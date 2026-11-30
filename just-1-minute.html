@@ -365,23 +365,22 @@
        ========================================================================== */
     #just-1-minute-hero {
       position: relative;
-      height: 600px;
+      height: 520px;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
-      color: var(--white);
-      background-color: #1a1a1a;
-      background-image: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url('images/just-1-minute-hero.jpg');
+      color: #ffffff;
+      background-image: url('images/just-1-minute-hero.jpg');
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
-      padding-top: 80px;
+      padding-top: 60px;
     }
 
     .hero-container {
-      max-width: 900px;
-      padding: 0 30px;
+      max-width: 960px;
+      padding: 0 24px;
       z-index: 2;
     }
 
@@ -389,19 +388,20 @@
       font-family: var(--primary-font);
       font-size: 52px;
       font-weight: 400;
-      letter-spacing: 3px;
+      letter-spacing: 2px;
       text-transform: uppercase;
-      margin-bottom: 24px;
-      color: var(--white);
+      margin-bottom: 22px;
+      color: #ffffff;
+      line-height: 1.15;
     }
 
     .hero-description {
       font-family: var(--body-font);
       font-size: 18px;
-      font-weight: 300;
-      line-height: 1.7;
-      color: #f0f0f0;
-      max-width: 820px;
+      font-weight: 400;
+      line-height: 1.6;
+      color: #ffffff;
+      max-width: 880px;
       margin: 0 auto;
     }
 
@@ -409,7 +409,7 @@
        3. SOCIAL & VIDEO FEED SECTION (@MOUNTAINHOUSECAHOMES)
        ========================================================================== */
     #just-1-minute-feed {
-      padding: 80px 0;
+      padding: 60px 0 80px;
       background-color: var(--white);
     }
 
@@ -417,24 +417,30 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 30px;
+      margin-bottom: 24px;
       flex-wrap: wrap;
       gap: 20px;
     }
 
     .feed-username {
       font-family: var(--primary-font);
-      font-size: 22px;
-      font-weight: 600;
+      font-size: 20px;
+      font-weight: 500;
       letter-spacing: 2px;
       text-transform: uppercase;
       color: var(--black);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .feed-username:hover {
+      color: var(--accent);
     }
 
     .feed-controls {
       display: flex;
       align-items: center;
-      gap: 15px;
+      gap: 12px;
     }
 
     .btn-follow {
@@ -448,8 +454,9 @@
       font-weight: 600;
       letter-spacing: 1.5px;
       text-transform: uppercase;
-      padding: 12px 28px;
+      padding: 10px 24px;
       border-radius: 2px;
+      text-decoration: none;
       transition: background-color 0.3s ease;
     }
 
@@ -459,8 +466,8 @@
     }
 
     .nav-arrow-btn {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border: 1px solid #d0d0d0;
       background: var(--white);
       display: inline-flex;
@@ -468,7 +475,7 @@
       justify-content: center;
       cursor: pointer;
       color: #333333;
-      transition: var(--transition-smooth);
+      transition: all 0.3s ease;
     }
 
     .nav-arrow-btn:hover {
@@ -476,94 +483,69 @@
       color: var(--black);
     }
 
-    /* Feed Grid Layout */
-    .feed-grid-wrap {
-      display: grid;
-      grid-template-columns: 310px 1fr;
-      gap: 18px;
-      align-items: stretch;
+    .nav-arrow-btn:focus {
+      outline: none;
     }
 
-    .feed-card-big {
-      position: relative;
-      border-radius: 4px;
+    /* Slider track & viewport */
+    .feed-slider-viewport {
       overflow: hidden;
-      background-color: #000;
-      display: block;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .feed-card-big:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-    }
-
-    .feed-card-big img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .feed-subgrid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      grid-template-rows: repeat(2, 1fr);
-      gap: 16px;
-    }
-
-    .feed-card-small {
       position: relative;
-      border-radius: 4px;
-      overflow: hidden;
-      background-color: #000;
-      display: block;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      aspect-ratio: 144 / 179;
     }
 
-    .feed-card-small:hover {
+    .feed-slider-track {
+      display: flex;
+      width: 200%;
+      transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+      will-change: transform;
+    }
+
+    .feed-slide {
+      width: 50%;
+      flex: 0 0 50%;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      grid-template-rows: repeat(2, auto);
+      gap: 14px;
+      box-sizing: border-box;
+    }
+
+    .feed-card {
+      position: relative;
+      display: block;
+      overflow: hidden;
+      border-radius: 3px;
+      background-color: #f7f7f7;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      aspect-ratio: 150 / 181;
+    }
+
+    .feed-card:hover {
       transform: translateY(-3px);
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
     }
 
-    .feed-card-small img {
+    .feed-card img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    /* Play Icon Overlay */
-    .play-icon-overlay {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 44px;
-      height: 44px;
-      background: rgba(255, 255, 255, 0.85);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-      transition: transform 0.3s ease, background-color 0.3s ease;
+    @media (max-width: 991px) {
+      .feed-slide {
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(4, auto);
+      }
     }
 
-    .play-icon-overlay svg {
-      width: 16px;
-      height: 16px;
-      fill: #111111;
-      margin-left: 2px;
-    }
-
-    .feed-card-small:hover .play-icon-overlay,
-    .feed-card-big:hover .play-icon-overlay {
-      transform: translate(-50%, -50%) scale(1.12);
-      background: #ffffff;
+    @media (max-width: 600px) {
+      .feed-slide {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(6, auto);
+      }
     }
 
     /* ==========================================================================
@@ -1179,7 +1161,8 @@
     <div class="hero-container">
       <h1 class="hero-title">JUST 1 MINUTE</h1>
       <p class="hero-description">
-        Your one-minute read on what's happening in Mountain House, Tracy, Dublin and our local market — from Lulu Logan, REALTOR®, Just 1 Real Estate.
+        Your one-minute read on what's happening in Mountain House, Tracy, Dublin and<br>
+        our local market — from Lulu Logan, REALTOR&reg;, Just 1 Real Estate.
       </p>
     </div>
   </section>
@@ -1212,81 +1195,101 @@
         </div>
       </div>
 
-      <!-- Feed Grid Wrap -->
-      <div class="feed-grid-wrap">
-        
-        <!-- Big Featured Card (Left) -->
-        <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card-big">
-          <img src="images/just-1-minute-feed-big.jpg" alt="Lulu Logan - Power as a Realtor - Just 1 Network" loading="lazy">
-          <div class="play-icon-overlay">
-            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          </div>
-        </a>
-
-        <!-- 8 Cards Subgrid (Right) -->
-        <div class="feed-subgrid">
+      <!-- Feed 2-Slide Viewport -->
+      <div class="feed-slider-viewport">
+        <div class="feed-slider-track" id="feedTrack">
           
-          <!-- Card 1 -->
-          <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card-small">
-            <img src="images/just-1-minute-feed-1.jpg" alt="What does true wealth look like to you?" loading="lazy">
-            <div class="play-icon-overlay">
-              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-            </div>
-          </a>
+          <!-- Slide 1 -->
+          <div class="feed-slide" id="feedSlide1">
+            <!-- Row 1 -->
+            <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card">
+              <img src="images/feed-s1-1.jpg" alt="Happy Thanksgiving" loading="lazy">
+            </a>
+            <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card">
+              <img src="images/feed-s1-2.jpg" alt="Curious what the numbers mean in your neighborhood?" loading="lazy">
+            </a>
+            <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card">
+              <img src="images/feed-s1-3.jpg" alt="97.7% of list price" loading="lazy">
+            </a>
+            <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card">
+              <img src="images/feed-s1-4.jpg" alt="Tracy, CA: What's your home worth?" loading="lazy">
+            </a>
+            <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card">
+              <img src="images/feed-s1-5.jpg" alt="Monthly Market Report - El Dorado County" loading="lazy">
+            </a>
+            <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card">
+              <img src="images/feed-s1-6.jpg" alt="Dublin, CA: 78 New Apartments Proposed" loading="lazy">
+            </a>
 
-          <!-- Card 2 -->
-          <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card-small">
-            <img src="images/just-1-minute-feed-2.jpg" alt="Small Business Saturday" loading="lazy">
-            <div class="play-icon-overlay">
-              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-            </div>
-          </a>
+            <!-- Row 2 -->
+            <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card">
+              <img src="images/feed-s1-7.jpg" alt="Tips for Enjoying Lathrop's New Developments" loading="lazy">
+            </a>
+            <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card">
+              <img src="images/feed-s1-8.jpg" alt="Community gathering selfie" loading="lazy">
+            </a>
+            <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card">
+              <img src="images/feed-s1-9.jpg" alt="El Dorado Hills Market Update" loading="lazy">
+            </a>
+            <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card">
+              <img src="images/feed-s1-10.jpg" alt="Mountain House, CA: What's your home worth?" loading="lazy">
+            </a>
+            <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card">
+              <img src="images/feed-s1-11.jpg" alt="Tracy, CA: 5 things to know before moving here" loading="lazy">
+            </a>
+            <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card">
+              <img src="images/feed-s1-12.jpg" alt="Tracy, California video" loading="lazy">
+            </a>
+          </div>
 
-          <!-- Card 3 -->
-          <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card-small">
-            <img src="images/just-1-minute-feed-3.jpg" alt="Black Friday ... worth the hype?" loading="lazy">
-            <div class="play-icon-overlay">
-              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-            </div>
-          </a>
+          <!-- Slide 2 -->
+          <div class="feed-slide" id="feedSlide2">
+            <!-- Row 1 -->
+            <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card">
+              <img src="images/feed-s2-1.jpg" alt="Monthly Market Report - El Dorado County" loading="lazy">
+            </a>
+            <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card">
+              <img src="images/feed-s2-2.jpg" alt="Dublin, CA: 78 New Apartments Proposed" loading="lazy">
+            </a>
+            <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card">
+              <img src="images/feed-s2-3.jpg" alt="Birthday celebration" loading="lazy">
+            </a>
+            <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card">
+              <img src="images/feed-s2-4.jpg" alt="Evening dinner with wine and cupcake" loading="lazy">
+            </a>
+            <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card">
+              <img src="images/feed-s2-5.jpg" alt="Mountain House, Game On: 20 Courts, Two Sports" loading="lazy">
+            </a>
+            <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card">
+              <img src="images/feed-s2-6.jpg" alt="Smile Interview Time with Lulu Logan" loading="lazy">
+            </a>
 
-          <!-- Card 4 -->
-          <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card-small">
-            <img src="images/just-1-minute-feed-4.jpg" alt="Sammie, Jiu Jitsu Fighter" loading="lazy">
-            <div class="play-icon-overlay">
-              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-            </div>
-          </a>
-
-          <!-- Card 5 -->
-          <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card-small">
-            <img src="images/just-1-minute-feed-5.jpg" alt="The Inside Story: U.S. Real Estate Readies For Affordable, Attainable Housing" loading="lazy">
-          </a>
-
-          <!-- Card 6 -->
-          <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card-small">
-            <img src="images/just-1-minute-feed-6.jpg" alt="The Inside Story: Tracy High School Teacher Receives 2 National STEM Honors" loading="lazy">
-          </a>
-
-          <!-- Card 7 -->
-          <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card-small">
-            <img src="images/just-1-minute-feed-7.jpg" alt="Target Store at Night" loading="lazy">
-            <div class="play-icon-overlay">
-              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-            </div>
-          </a>
-
-          <!-- Card 8 -->
-          <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card-small">
-            <img src="images/just-1-minute-feed-8.jpg" alt="Lulu Logan Video" loading="lazy">
-            <div class="play-icon-overlay">
-              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-            </div>
-          </a>
+            <!-- Row 2 -->
+            <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card">
+              <img src="images/feed-s2-7.jpg" alt="Tracy, CA: 5 things to know before moving here" loading="lazy">
+            </a>
+            <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card">
+              <img src="images/feed-s2-8.jpg" alt="Tracy, California evening video" loading="lazy">
+            </a>
+            <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card">
+              <img src="images/feed-s2-9.jpg" alt="Tracy, CA: A World Pizza Champion Is Coming To Town" loading="lazy">
+            </a>
+            <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card">
+              <img src="images/feed-s2-10.jpg" alt="Market Trends Mountain House, CA: $772,500" loading="lazy">
+            </a>
+            <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card">
+              <img src="images/feed-s2-11.jpg" alt="Did you pray? - Sammie" loading="lazy">
+            </a>
+            <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card">
+              <img src="images/feed-s2-12.jpg" alt="Just 1 Minute of Real Estate: Dublin, CA" loading="lazy">
+            </a>
+          </div>
 
         </div>
-
       </div>
+
+    </div>
+  </section>
 
     </div>
   </section>
@@ -1509,6 +1512,32 @@
         openContactModal();
       });
     });
+
+    // Instagram Feed 2-Slide Carousel Controller
+    const feedTrack = document.getElementById('feedTrack');
+    const feedPrevBtn = document.getElementById('feedPrevBtn');
+    const feedNextBtn = document.getElementById('feedNextBtn');
+    let currentFeedSlide = 0;
+
+    function updateFeedSlider() {
+      if (feedTrack) {
+        feedTrack.style.transform = currentFeedSlide === 0 ? 'translateX(0%)' : 'translateX(-50%)';
+      }
+    }
+
+    if (feedNextBtn) {
+      feedNextBtn.addEventListener('click', () => {
+        currentFeedSlide = (currentFeedSlide + 1) % 2;
+        updateFeedSlider();
+      });
+    }
+
+    if (feedPrevBtn) {
+      feedPrevBtn.addEventListener('click', () => {
+        currentFeedSlide = (currentFeedSlide - 1 + 2) % 2;
+        updateFeedSlider();
+      });
+    }
   </script>
 </body>
 </html>
