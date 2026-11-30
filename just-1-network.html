@@ -930,21 +930,25 @@ button, input, textarea, select {
 
 /* ==========================================================================
    SECTION 7 (Screenshot 7): WORK WITH US
+   Fixed Parallax: Background image stays fixed in place while only text & buttons scroll
    ========================================================================== */
 #work-with-us {
-  position: relative;
-  background-image: url('images/jn-workwithus.jpg');
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
-  color: #ffffff;
-  text-align: center;
-  min-height: 680px;
-  box-sizing: border-box;
-  padding: 240px 20px 185px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  position: relative !important;
+  background-image: url('images/jn-workwithus.jpg') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+  color: #ffffff !important;
+  text-align: center !important;
+  min-height: 680px !important;
+  box-sizing: border-box !important;
+  padding: 240px 20px 185px 20px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  image-rendering: -webkit-optimize-contrast !important;
 }
 
 .work-with-us-overlay {
