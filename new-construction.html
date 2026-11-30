@@ -732,65 +732,153 @@
 
     /* ==========================================================================
        SECTION 15 (Screenshot 15): WORK WITH US
+       Fixed Parallax: Background image stays fixed in place while only text & buttons scroll
        ========================================================================== */
     #nc-workwithus {
-      position: relative;
-      min-height: 480px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('images/workwithus-bg.jpg') center/cover no-repeat;
-      color: var(--white);
-      padding: 100px 24px;
+      position: relative !important;
+      width: 100% !important;
+      min-height: 680px !important;
+      background-image: url('images/workwithus-bg.jpg') !important;
+      background-size: cover !important;
+      background-position: center center !important;
+      background-attachment: fixed !important;
+      background-repeat: no-repeat !important;
+      color: #ffffff !important;
+      text-align: center !important;
+      box-sizing: border-box !important;
+      padding: 140px 24px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      overflow: hidden !important;
+      image-rendering: -webkit-optimize-contrast !important;
+    }
+
+    #nc-workwithus::before {
+      content: '' !important;
+      position: absolute !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      background-color: rgba(0, 0, 0, 0.38) !important;
+      z-index: 1 !important;
+      pointer-events: none !important;
     }
 
     .workwithus-content {
-      max-width: 860px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 2;
+      position: relative !important;
+      z-index: 2 !important;
+      max-width: 680px !important;
+      width: 100% !important;
+      margin: 0 auto !important;
+      text-align: center !important;
     }
 
     .workwithus-title {
-      font-family: var(--primary-font);
-      font-size: 38px;
-      font-weight: 400;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      margin-bottom: 16px;
+      font-family: var(--primary-font) !important;
+      font-size: 40px !important;
+      font-weight: 400 !important;
+      letter-spacing: 3px !important;
+      word-spacing: 6px !important;
+      text-transform: uppercase !important;
+      color: #ffffff !important;
+      margin-top: 0 !important;
+      margin-bottom: 26px !important;
+      line-height: 1.2 !important;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35) !important;
     }
 
     .workwithus-desc {
-      font-family: var(--body-font);
-      font-size: 14.5px;
-      font-weight: 300;
-      line-height: 1.8;
-      color: rgba(255, 255, 255, 0.95);
-      margin-bottom: 30px;
-      max-width: 760px;
-      margin-left: auto;
-      margin-right: auto;
+      font-family: var(--body-font) !important;
+      font-size: 15.5px !important;
+      font-weight: 400 !important;
+      letter-spacing: 0.4px !important;
+      word-spacing: 1.5px !important;
+      color: #ffffff !important;
+      line-height: 1.8 !important;
+      margin-top: 0 !important;
+      margin-bottom: 44px !important;
+      max-width: 680px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3) !important;
+    }
+
+    .wwu-br-desktop {
+      display: inline;
     }
 
     .btn-white-teal {
-      background-color: var(--white);
-      color: var(--accent);
-      border: 1px solid var(--white);
-      padding: 14px 34px;
-      font-size: 13px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      font-weight: 600;
-      display: inline-block;
-      cursor: pointer;
-      transition: var(--transition-smooth);
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 205px !important;
+      height: 54px !important;
+      box-sizing: border-box !important;
+      background-color: #ffffff !important;
+      color: var(--accent, #38B2C4) !important;
+      border: 1px solid #ffffff !important;
+      border-radius: 0px !important;
+      font-family: var(--body-font) !important;
+      font-size: 12px !important;
+      font-weight: 500 !important;
+      letter-spacing: 2px !important;
+      word-spacing: 4px !important;
+      text-transform: uppercase !important;
+      cursor: pointer !important;
+      text-decoration: none !important;
+      transition: all 0.3s ease !important;
     }
 
     .btn-white-teal:hover {
-      background-color: var(--accent);
-      color: var(--white);
-      border-color: var(--accent);
+      background-color: var(--accent, #38B2C4) !important;
+      color: #ffffff !important;
+      border-color: var(--accent, #38B2C4) !important;
+      transform: translateY(-2px) !important;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25) !important;
+    }
+
+    @media (max-width: 991px) {
+      #nc-workwithus {
+        min-height: auto !important;
+        padding: 120px 24px 100px 24px !important;
+      }
+      .workwithus-title {
+        font-size: 32px !important;
+        letter-spacing: 2px !important;
+        word-spacing: 4px !important;
+        margin-bottom: 20px !important;
+      }
+      .workwithus-desc {
+        font-size: 14.5px !important;
+        margin-bottom: 35px !important;
+      }
+      .btn-white-teal {
+        width: 190px !important;
+        height: 48px !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .wwu-br-desktop {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      #nc-workwithus {
+        padding: 90px 16px 80px 16px !important;
+      }
+      .workwithus-title {
+        font-size: 28px !important;
+        letter-spacing: 1.5px !important;
+        word-spacing: 3px !important;
+      }
+      .workwithus-desc {
+        font-size: 14px !important;
+        line-height: 1.65 !important;
+      }
     }
 
     /* ==========================================================================
@@ -2786,7 +2874,7 @@ li {
     <div class="workwithus-content">
       <h2 class="workwithus-title">WORK WITH US</h2>
       <p class="workwithus-desc">
-        A modern real estate experience built on strategy, boutique service, and a connected network of professionals.
+        A modern real estate experience built on strategy, boutique service, and<br class="wwu-br-desktop"> a connected network of professionals.
       </p>
       <a href="contact-us.html" class="btn-white-teal">CONTACT US</a>
     </div>
