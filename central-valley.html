@@ -636,24 +636,38 @@
        SECTION 4 (Screenshot 4): WORK WITH US
        Aspect Ratio: ~2.12:1 | Recommended Full-Width Canvas: 1440px x 680px
        Inner Content Container: 680px max-width (centered)
-       Background Overlay Scrim: rgba(0, 0, 0, 0.38) over workwithus-centralvalley.jpg
-       Top Padding: 240px | Bottom Padding: 185px | Button: 205px x 54px
+       Fixed Parallax: Background image stays fixed in place while only text & buttons scroll
        ========================================================================== */
     #centralvalley-workwithus {
-      position: relative;
-      background-image: linear-gradient(rgba(0, 0, 0, 0.38), rgba(0, 0, 0, 0.38)), url('images/workwithus-centralvalley.jpg');
-      background-size: cover;
-      background-position: center center;
-      background-repeat: no-repeat;
-      color: #FFFFFF;
-      text-align: center;
-      min-height: 680px;
-      box-sizing: border-box;
-      padding: 240px 20px 185px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
+      position: relative !important;
+      background-image: url('images/workwithus-bg.jpg') !important;
+      background-size: cover !important;
+      background-position: center center !important;
+      background-attachment: fixed !important;
+      background-repeat: no-repeat !important;
+      color: #FFFFFF !important;
+      text-align: center !important;
+      min-height: 680px !important;
+      box-sizing: border-box !important;
+      padding: 240px 20px 185px 20px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 100% !important;
+      overflow: hidden !important;
+      image-rendering: -webkit-optimize-contrast !important;
+    }
+
+    #centralvalley-workwithus::before {
+      content: '' !important;
+      position: absolute !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      background-color: rgba(0, 0, 0, 0.38) !important;
+      z-index: 1 !important;
+      pointer-events: none !important;
     }
 
     .workwithus-content {
