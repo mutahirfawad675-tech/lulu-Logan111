@@ -757,18 +757,38 @@ img {
 
 /* ==========================================================================
    SECTION 4 (Screenshot 4): READY TO FIND THE RIGHT HOME?
+   Fixed Parallax: Background image stays fixed in place while only text & buttons scroll
    ========================================================================== */
 #buying-ready {
-  position: relative;
-  background-image: linear-gradient(rgba(0, 0, 0, 0.38), rgba(0, 0, 0, 0.38)), url('images/selling-ready.jpg');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  padding: 186px 0 195px;
-  color: #FFFFFF;
-  text-align: center;
-  box-sizing: border-box;
-  width: 100%;
+  position: relative !important;
+  background-image: url('images/selling-ready.jpg') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+  padding: 186px 0 195px !important;
+  min-height: 680px !important;
+  color: #FFFFFF !important;
+  text-align: center !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  image-rendering: -webkit-optimize-contrast !important;
+}
+
+#buying-ready::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  background-color: rgba(0, 0, 0, 0.38) !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
 }
 
 .buying-ready-content {
