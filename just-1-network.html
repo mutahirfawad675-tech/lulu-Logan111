@@ -493,7 +493,7 @@
       outline: none;
     }
 
-    /* Slider track & viewport */
+    /* Slider track & viewport (3 slides) */
     .feed-slider-viewport {
       overflow: hidden;
       width: 100%;
@@ -502,37 +502,66 @@
 
     .feed-slider-track {
       display: flex;
-      width: 200%;
-      transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+      width: 300%;
+      transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
       will-change: transform;
     }
 
     .feed-slide {
-      width: 50%;
-      flex: 0 0 50%;
+      width: 33.333333%;
+      flex: 0 0 33.333333%;
       display: grid;
       grid-template-columns: repeat(6, 1fr);
-      grid-template-rows: repeat(2, auto);
+      grid-template-rows: repeat(2, 1fr);
       gap: 14px;
       box-sizing: border-box;
+      padding: 0 4px;
     }
 
+    .feed-card-big {
+      grid-column: 1 / span 2;
+      grid-row: 1 / span 2;
+      position: relative;
+      display: block;
+      overflow: hidden;
+      border-radius: 2px;
+      background-color: #000;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      height: 100%;
+    }
+
+    .feed-card-big:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+    }
+
+    .feed-card-big img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .feed-card-small,
     .feed-card {
       position: relative;
       display: block;
       overflow: hidden;
-      border-radius: 3px;
+      border-radius: 2px;
       background-color: #f7f7f7;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
       transition: transform 0.3s ease, box-shadow 0.3s ease;
-      aspect-ratio: 150 / 181;
+      aspect-ratio: 146 / 181;
     }
 
+    .feed-card-small:hover,
     .feed-card:hover {
       transform: translateY(-3px);
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
     }
 
+    .feed-card-small img,
     .feed-card img {
       width: 100%;
       height: 100%;
@@ -541,16 +570,27 @@
     }
 
     @media (max-width: 991px) {
+      .hero-title {
+        font-size: 42px;
+        white-space: normal;
+      }
       .feed-slide {
         grid-template-columns: repeat(3, 1fr);
-        grid-template-rows: repeat(4, auto);
+        grid-template-rows: auto;
+      }
+      .feed-card-big {
+        grid-column: 1 / -1;
+        grid-row: auto;
+        aspect-ratio: 16 / 9;
       }
     }
 
     @media (max-width: 600px) {
+      .hero-title {
+        font-size: 32px;
+      }
       .feed-slide {
         grid-template-columns: repeat(2, 1fr);
-        grid-template-rows: repeat(6, auto);
       }
     }
 
@@ -1205,37 +1245,35 @@
       <div class="feed-slider-viewport">
         <div class="feed-slider-track" id="feedTrack">
           
-          <!-- Slide 1: Featured Layout (Image 2) -->
+          <!-- Slide 1: Featured 6-Column Grid (Image 2) -->
           <div class="feed-slide feed-slide-featured" id="feedSlide1">
             <a href="https://www.instagram.com/reel/DgWUSXMBGbQ/" target="_blank" rel="noopener noreferrer" class="feed-card-big" aria-label="TikTok @just1network - Lulu Logan">
               <img src="images/just-1-minute-feed-big.jpg" alt="TikTok @just1network - Lulu Logan Power as a Realtor" loading="lazy">
             </a>
-            <div class="feed-subgrid">
-              <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card-small">
-                <img src="images/just-1-minute-feed-1.jpg" alt="What does true wealth look like to you?" loading="lazy">
-              </a>
-              <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card-small">
-                <img src="images/just-1-minute-feed-2.jpg" alt="Small Business Saturday" loading="lazy">
-              </a>
-              <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card-small">
-                <img src="images/just-1-minute-feed-3.jpg" alt="Black Friday ... worth the hype?" loading="lazy">
-              </a>
-              <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card-small">
-                <img src="images/just-1-minute-feed-4.jpg" alt="Sammie, Jiu Jitsu Fighter" loading="lazy">
-              </a>
-              <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card-small">
-                <img src="images/just-1-minute-feed-5.jpg" alt="The Inside Story: U.S. Real Estate Readies For Affordable Housing" loading="lazy">
-              </a>
-              <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card-small">
-                <img src="images/just-1-minute-feed-6.jpg" alt="The Inside Story: Tracy High School Teacher Receives 2 National STEM Honors" loading="lazy">
-              </a>
-              <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card-small">
-                <img src="images/just-1-minute-feed-7.jpg" alt="Target Store at Night" loading="lazy">
-              </a>
-              <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card-small">
-                <img src="images/just-1-minute-feed-8.jpg" alt="Lulu Logan Video" loading="lazy">
-              </a>
-            </div>
+            <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card-small">
+              <img src="images/just-1-minute-feed-1.jpg" alt="What does true wealth look like to you?" loading="lazy">
+            </a>
+            <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card-small">
+              <img src="images/just-1-minute-feed-2.jpg" alt="Small Business Saturday" loading="lazy">
+            </a>
+            <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card-small">
+              <img src="images/just-1-minute-feed-3.jpg" alt="Black Friday ... worth the hype?" loading="lazy">
+            </a>
+            <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card-small">
+              <img src="images/just-1-minute-feed-4.jpg" alt="Sammie, Jiu Jitsu Fighter" loading="lazy">
+            </a>
+            <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card-small">
+              <img src="images/just-1-minute-feed-5.jpg" alt="The Inside Story: U.S. Real Estate Readies For Affordable Housing" loading="lazy">
+            </a>
+            <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card-small">
+              <img src="images/just-1-minute-feed-6.jpg" alt="The Inside Story: Tracy High School Teacher Receives 2 National STEM Honors" loading="lazy">
+            </a>
+            <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card-small">
+              <img src="images/just-1-minute-feed-7.jpg" alt="Target Store at Night" loading="lazy">
+            </a>
+            <a href="https://www.instagram.com/just1realest" target="_blank" rel="noopener noreferrer" class="feed-card-small">
+              <img src="images/just-1-minute-feed-8.jpg" alt="Lulu Logan Video" loading="lazy">
+            </a>
           </div>
 
           <!-- Slide 2: 6x2 Grid 1 (Image 3) -->
