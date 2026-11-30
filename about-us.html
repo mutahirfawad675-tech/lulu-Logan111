@@ -718,13 +718,37 @@
 
     /* ==========================================================================
        SECTION 6 (Screenshot 6): TESTIMONIALS
+       Fixed Parallax: Background image stays fixed in place while only text & buttons scroll
        ========================================================================== */
     #testimonials-section {
-      position: relative;
-      background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('images/workwithus-bg.jpg') center/cover no-repeat;
-      color: var(--white);
-      text-align: center;
-      padding: 110px 24px 90px;
+      position: relative !important;
+      background-image: url('images/testimonials-bg.jpg') !important;
+      background-size: cover !important;
+      background-position: center center !important;
+      background-attachment: fixed !important;
+      background-repeat: no-repeat !important;
+      color: var(--white) !important;
+      text-align: center !important;
+      min-height: 680px !important;
+      box-sizing: border-box !important;
+      padding: 140px 24px 100px !important;
+      overflow: hidden !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      image-rendering: -webkit-optimize-contrast !important;
+    }
+
+    #testimonials-section::before {
+      content: '' !important;
+      position: absolute !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      background: rgba(0, 0, 0, 0.40) !important;
+      z-index: 1 !important;
+      pointer-events: none !important;
     }
 
     .testimonials-content {
@@ -736,11 +760,14 @@
 
     .testimonials-title {
       font-family: var(--primary-font);
-      font-size: 34px;
+      font-size: 38px;
       font-weight: 400;
-      letter-spacing: 4px;
+      letter-spacing: 3px;
       text-transform: uppercase;
-      margin-bottom: 12px;
+      margin-top: 0;
+      margin-bottom: 14px;
+      line-height: 1.2;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
     }
 
     .testimonials-nav {
@@ -762,39 +789,79 @@
 
     .testimonial-quote {
       font-family: var(--body-font);
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 300;
-      line-height: 1.9;
+      line-height: 1.85;
       color: rgba(255, 255, 255, 0.95);
-      margin-bottom: 20px;
+      margin-top: 0;
+      margin-bottom: 24px;
       font-style: normal;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
     }
 
     .testimonial-author {
       font-family: var(--primary-font);
-      font-size: 16px;
+      font-size: 15px;
       letter-spacing: 2px;
       text-transform: uppercase;
       margin-bottom: 35px;
       display: block;
+      color: #ffffff;
+      font-style: normal;
     }
 
     .btn-view-all-white {
       background-color: var(--white);
       color: var(--accent);
-      padding: 12px 34px;
+      min-width: 180px;
+      height: 48px;
+      padding: 0 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       font-size: 12px;
       font-weight: 600;
-      letter-spacing: 1.5px;
+      letter-spacing: 2px;
       text-transform: uppercase;
-      display: inline-block;
       cursor: pointer;
+      text-decoration: none;
       transition: var(--transition-smooth);
+      border-radius: 0;
+      border: 1px solid var(--white);
     }
 
     .btn-view-all-white:hover {
       background-color: var(--accent);
       color: var(--white);
+      border-color: var(--accent);
+    }
+
+    @media (max-width: 991px) {
+      #testimonials-section {
+        min-height: auto !important;
+        padding: 100px 24px 80px !important;
+      }
+      .testimonials-title {
+        font-size: 32px;
+        letter-spacing: 2px;
+      }
+      .testimonial-quote {
+        font-size: 14.5px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      #testimonials-section {
+        padding: 80px 16px 70px !important;
+      }
+      .testimonials-title {
+        font-size: 28px;
+        letter-spacing: 1.5px;
+      }
+      .testimonial-quote {
+        font-size: 14px;
+        line-height: 1.65;
+      }
     }
 
     /* ==========================================================================
@@ -2508,7 +2575,7 @@ li {
       </blockquote>
       <cite class="testimonial-author">— SAM N.</cite>
 
-      <a href="contact-us.html" class="btn-view-all-white">VIEW ALL</a>
+      <a href="testimonials.html" class="btn-view-all-white">VIEW ALL</a>
     </div>
   </section>
 
