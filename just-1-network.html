@@ -665,20 +665,25 @@ button, input, textarea, select {
 
 /* ==========================================================================
    SECTION 5 (Screenshot 5): YOUR NETWORK IS YOUR NET WORTH
+   Fixed Parallax: Background stays fixed while text & buttons scroll
    ========================================================================== */
 .jn-network-worth {
-  position: relative;
-  background-image: url('images/jn-network-worth.jpg');
-  background-size: cover;
-  background-position: center;
-  color: #ffffff;
-  text-align: center;
-  min-height: 680px;
-  box-sizing: border-box;
-  padding: 170px 20px 130px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  position: relative !important;
+  background-image: url('images/jn-network-worth.jpg') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+  color: #ffffff !important;
+  text-align: center !important;
+  min-height: 680px !important;
+  box-sizing: border-box !important;
+  padding: 170px 20px 130px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  image-rendering: -webkit-optimize-contrast !important;
+  overflow: hidden !important;
 }
 
 .jn-network-worth-overlay {
