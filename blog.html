@@ -1754,12 +1754,90 @@
 
       </div>
 
+      <!-- Page 4 Grid -->
+      <div id="blog-page-4" class="blog-grid" style="display: none;">
+        
+        <!-- Blog Card 19 (Page 4 - 1) -->
+        <a href="https://just1realestate.com/blog/lathrop-is-quietly-running-two-different-summer-recreation-systems" class="blog-card">
+          <div class="blog-card-img-wrap">
+            <img src="images/blog-p4-1.avif" alt="Things To Do In Lathrop This Summer Across Two Recreation Systems" class="blog-card-img" loading="lazy">
+          </div>
+          <div class="blog-card-content">
+            <h4 class="blog-card-title">THINGS TO DO IN LATHROP THIS SUMMER ACROSS TWO RECREATION SYSTEMS</h4>
+            <div class="blog-card-date">08/13/26</div>
+            <span class="blog-card-link">READ MORE</span>
+          </div>
+        </a>
+
+        <!-- Blog Card 20 (Page 4 - 2) -->
+        <a href="https://just1realestate.com/blog/two-manteca-homes-can-share-a-price-tag-and-have-nothing-else-in-common-by-inspection-day" class="blog-card">
+          <div class="blog-card-img-wrap">
+            <img src="images/blog-p4-2.avif" alt="How Home Age Shapes Inspection Findings In Manteca" class="blog-card-img" loading="lazy">
+          </div>
+          <div class="blog-card-content">
+            <h4 class="blog-card-title">HOW HOME AGE SHAPES INSPECTION FINDINGS IN MANTECA</h4>
+            <div class="blog-card-date">08/13/26</div>
+            <span class="blog-card-link">READ MORE</span>
+          </div>
+        </a>
+
+        <!-- Blog Card 21 (Page 4 - 3) -->
+        <a href="https://just1realestate.com/blog/central-community-park-is-half-finished-mountain-houses-biggest-event-still-lands-there-this-september" class="blog-card">
+          <div class="blog-card-img-wrap">
+            <img src="images/blog-p4-3.avif" alt="Central Community Park is Under Construction" class="blog-card-img" loading="lazy">
+          </div>
+          <div class="blog-card-content">
+            <h4 class="blog-card-title">CENTRAL COMMUNITY PARK IS UNDER CONSTRUCTION. MOUNTAIN HOUSE'S MULTICULTURAL CELEBRATION IS SET FOR SEPTEMBER.</h4>
+            <div class="blog-card-date">08/13/26</div>
+            <span class="blog-card-link">READ MORE</span>
+          </div>
+        </a>
+
+        <!-- Blog Card 22 (Page 4 - 4) -->
+        <a href="https://just1realestate.com/blog/mantecas-splash-pad-finally-works-heres-why-the-old-one-never-did" class="blog-card">
+          <div class="blog-card-img-wrap">
+            <img src="images/blog-p4-4.avif" alt="How Manteca's New Splash Pad Differs From Library Park's" class="blog-card-img" loading="lazy">
+          </div>
+          <div class="blog-card-content">
+            <h4 class="blog-card-title">HOW MANTECA'S NEW SPLASH PAD DIFFERS FROM LIBRARY PARK'S</h4>
+            <div class="blog-card-date">08/13/26</div>
+            <span class="blog-card-link">READ MORE</span>
+          </div>
+        </a>
+
+        <!-- Blog Card 23 (Page 4 - 5) -->
+        <a href="https://just1realestate.com/blog/mantecas-farmers-market-came-home-to-library-park-and-it-didnt-come-alone" class="blog-card">
+          <div class="blog-card-img-wrap">
+            <img src="images/blog-p4-5.avif" alt="Manteca's Farmers Market Came Home To Library Park" class="blog-card-img" loading="lazy">
+          </div>
+          <div class="blog-card-content">
+            <h4 class="blog-card-title">MANTECA'S FARMERS MARKET CAME HOME TO LIBRARY PARK, AND IT DIDN'T COME ALONE</h4>
+            <div class="blog-card-date">08/13/26</div>
+            <span class="blog-card-link">READ MORE</span>
+          </div>
+        </a>
+
+        <!-- Blog Card 24 (Page 4 - 6) -->
+        <a href="https://just1realestate.com/blog/the-levee-is-becoming-lathrops-entertainment-district-heres-what-lands-this-year" class="blog-card">
+          <div class="blog-card-img-wrap">
+            <img src="images/blog-p4-6.avif" alt="The Levee Is Becoming Lathrop's Entertainment District" class="blog-card-img" loading="lazy">
+          </div>
+          <div class="blog-card-content">
+            <h4 class="blog-card-title">THE LEVEE IS BECOMING LATHROP'S ENTERTAINMENT DISTRICT. HERE'S WHAT LANDS THIS YEAR.</h4>
+            <div class="blog-card-date">08/06/26</div>
+            <span class="blog-card-link">READ MORE</span>
+          </div>
+        </a>
+
+      </div>
+
       <!-- Pagination -->
       <div class="blog-pagination" id="blogPagination">
         <a href="#page-1" class="pagination-btn disabled" id="pageBtnPrev" data-page="prev" aria-label="Previous page">&lt;</a>
         <a href="#page-1" class="pagination-btn active" id="pageBtn1" data-page="1">1</a>
         <a href="#page-2" class="pagination-btn" id="pageBtn2" data-page="2">2</a>
         <a href="#page-3" class="pagination-btn" id="pageBtn3" data-page="3">3</a>
+        <a href="#page-4" class="pagination-btn" id="pageBtn4" data-page="4">4</a>
         <span class="pagination-ellipsis">...</span>
         <a href="#page-19" class="pagination-btn" data-page="19">19</a>
         <a href="#page-2" class="pagination-btn" id="pageBtnNext" data-page="next" aria-label="Next page">&gt;</a>
@@ -2096,9 +2174,11 @@
       const page1 = document.getElementById('blog-page-1');
       const page2 = document.getElementById('blog-page-2');
       const page3 = document.getElementById('blog-page-3');
+      const page4 = document.getElementById('blog-page-4');
       const pageBtn1 = document.getElementById('pageBtn1');
       const pageBtn2 = document.getElementById('pageBtn2');
       const pageBtn3 = document.getElementById('pageBtn3');
+      const pageBtn4 = document.getElementById('pageBtn4');
       const pagePrev = document.getElementById('pageBtnPrev');
       const pageNext = document.getElementById('pageBtnNext');
       const blogSection = document.getElementById('blog-section');
@@ -2106,21 +2186,47 @@
       let currentPage = 1;
 
       function switchPage(pageNumber, smoothScroll = true) {
-        if (pageNumber === 3) {
+        if (pageNumber === 4) {
+          if (page1) page1.style.display = 'none';
+          if (page2) page2.style.display = 'none';
+          if (page3) page3.style.display = 'none';
+          if (page4) page4.style.display = 'grid';
+
+          if (pageBtn1) pageBtn1.classList.remove('active');
+          if (pageBtn2) pageBtn2.classList.remove('active');
+          if (pageBtn3) pageBtn3.classList.remove('active');
+          if (pageBtn4) pageBtn4.classList.add('active');
+
+          if (pagePrev) {
+            pagePrev.classList.remove('disabled');
+            pagePrev.setAttribute('href', '#page-3');
+          }
+          if (pageNext) {
+            pageNext.classList.add('disabled');
+          }
+
+          currentPage = 4;
+          try {
+            history.replaceState(null, '', '#page-4');
+          } catch(e) {}
+        } else if (pageNumber === 3) {
           if (page1) page1.style.display = 'none';
           if (page2) page2.style.display = 'none';
           if (page3) page3.style.display = 'grid';
+          if (page4) page4.style.display = 'none';
 
           if (pageBtn1) pageBtn1.classList.remove('active');
           if (pageBtn2) pageBtn2.classList.remove('active');
           if (pageBtn3) pageBtn3.classList.add('active');
+          if (pageBtn4) pageBtn4.classList.remove('active');
 
           if (pagePrev) {
             pagePrev.classList.remove('disabled');
             pagePrev.setAttribute('href', '#page-2');
           }
           if (pageNext) {
-            pageNext.classList.add('disabled');
+            pageNext.classList.remove('disabled');
+            pageNext.setAttribute('href', '#page-4');
           }
 
           currentPage = 3;
@@ -2131,10 +2237,12 @@
           if (page1) page1.style.display = 'none';
           if (page2) page2.style.display = 'grid';
           if (page3) page3.style.display = 'none';
+          if (page4) page4.style.display = 'none';
 
           if (pageBtn1) pageBtn1.classList.remove('active');
           if (pageBtn2) pageBtn2.classList.add('active');
           if (pageBtn3) pageBtn3.classList.remove('active');
+          if (pageBtn4) pageBtn4.classList.remove('active');
 
           if (pagePrev) {
             pagePrev.classList.remove('disabled');
@@ -2153,10 +2261,12 @@
           if (page1) page1.style.display = 'grid';
           if (page2) page2.style.display = 'none';
           if (page3) page3.style.display = 'none';
+          if (page4) page4.style.display = 'none';
 
           if (pageBtn1) pageBtn1.classList.add('active');
           if (pageBtn2) pageBtn2.classList.remove('active');
           if (pageBtn3) pageBtn3.classList.remove('active');
+          if (pageBtn4) pageBtn4.classList.remove('active');
 
           if (pagePrev) {
             pagePrev.classList.add('disabled');
@@ -2193,15 +2303,19 @@
             switchPage(2);
           } else if (target === '3') {
             switchPage(3);
+          } else if (target === '4') {
+            switchPage(4);
           } else if (target === 'prev') {
             if (currentPage > 1) switchPage(currentPage - 1);
           } else if (target === 'next') {
-            if (currentPage < 3) switchPage(currentPage + 1);
+            if (currentPage < 4) switchPage(currentPage + 1);
           }
         });
       });
 
-      if (window.location.hash === '#page-3' || window.location.search.indexOf('page=3') !== -1) {
+      if (window.location.hash === '#page-4' || window.location.search.indexOf('page=4') !== -1) {
+        switchPage(4, false);
+      } else if (window.location.hash === '#page-3' || window.location.search.indexOf('page=3') !== -1) {
         switchPage(3, false);
       } else if (window.location.hash === '#page-2' || window.location.search.indexOf('page=2') !== -1) {
         switchPage(2, false);
