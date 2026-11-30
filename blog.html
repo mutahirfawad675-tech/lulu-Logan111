@@ -1985,6 +1985,83 @@
 
       </div>
 
+      <!-- Page 7 Grid -->
+      <div id="blog-page-7" class="blog-grid" style="display: none;">
+        
+        <!-- Blog Card 37 (Page 7 - 1) -->
+        <a href="https://just1realestate.com/blog/everyday-life-around-mantecas-parks-and-sports-hubs" class="blog-card">
+          <div class="blog-card-img-wrap">
+            <img src="images/blog-p7-1.avif" alt="Everyday Life Around Manteca's Parks And Sports Hubs" class="blog-card-img" loading="lazy">
+          </div>
+          <div class="blog-card-content">
+            <h4 class="blog-card-title">EVERYDAY LIFE AROUND MANTECA'S PARKS AND SPORTS HUBS</h4>
+            <div class="blog-card-date">05/14/26</div>
+            <span class="blog-card-link">READ MORE</span>
+          </div>
+        </a>
+
+        <!-- Blog Card 38 (Page 7 - 2) -->
+        <a href="https://just1realestate.com/blog/hoas-and-community-amenities-in-mountain-house-homes" class="blog-card">
+          <div class="blog-card-img-wrap">
+            <img src="images/blog-p7-2.avif" alt="Mountain House HOA Amenities, Dues, and Rules" class="blog-card-img" loading="lazy">
+          </div>
+          <div class="blog-card-content">
+            <h4 class="blog-card-title">MOUNTAIN HOUSE HOA AMENITIES, DUES, AND RULES</h4>
+            <div class="blog-card-date">05/07/26</div>
+            <span class="blog-card-link">READ MORE</span>
+          </div>
+        </a>
+
+        <!-- Blog Card 39 (Page 7 - 3) -->
+        <a href="https://just1realestate.com/blog/our-step-by-step-marketing-plan-for-mountain-house-sellers" class="blog-card">
+          <div class="blog-card-img-wrap">
+            <img src="images/blog-p7-3.avif" alt="Our Step-By-Step Marketing Plan For Mountain House Sellers" class="blog-card-img" loading="lazy">
+          </div>
+          <div class="blog-card-content">
+            <h4 class="blog-card-title">OUR STEP-BY-STEP MARKETING PLAN FOR MOUNTAIN HOUSE SELLERS</h4>
+            <div class="blog-card-date">04/23/26</div>
+            <span class="blog-card-link">READ MORE</span>
+          </div>
+        </a>
+
+        <!-- Blog Card 40 (Page 7 - 4) -->
+        <a href="https://just1realestate.com/blog/how-tracy-sellers-can-read-comps-and-set-list-price" class="blog-card">
+          <div class="blog-card-img-wrap">
+            <img src="images/blog-p7-4.avif" alt="How Tracy Sellers Can Read Comps And Set List Price" class="blog-card-img" loading="lazy">
+          </div>
+          <div class="blog-card-content">
+            <h4 class="blog-card-title">HOW TRACY SELLERS CAN READ COMPS AND SET LIST PRICE</h4>
+            <div class="blog-card-date">04/16/26</div>
+            <span class="blog-card-link">READ MORE</span>
+          </div>
+        </a>
+
+        <!-- Blog Card 41 (Page 7 - 5) -->
+        <a href="https://just1realestate.com/blog/how-to-prepare-to-sell-your-manteca-home" class="blog-card">
+          <div class="blog-card-img-wrap">
+            <img src="images/blog-p7-5.avif" alt="How To Prepare To Sell Your Manteca Home" class="blog-card-img" loading="lazy">
+          </div>
+          <div class="blog-card-content">
+            <h4 class="blog-card-title">HOW TO PREPARE TO SELL YOUR MANTECA HOME</h4>
+            <div class="blog-card-date">04/09/26</div>
+            <span class="blog-card-link">READ MORE</span>
+          </div>
+        </a>
+
+        <!-- Blog Card 42 (Page 7 - 6) -->
+        <a href="https://just1realestate.com/blog/investor-guide-to-turnkey-rental-homes-in-lathrop" class="blog-card">
+          <div class="blog-card-img-wrap">
+            <img src="images/blog-p7-6.avif" alt="Investor Guide To Turnkey Rental Homes In Lathrop" class="blog-card-img" loading="lazy">
+          </div>
+          <div class="blog-card-content">
+            <h4 class="blog-card-title">INVESTOR GUIDE TO TURNKEY RENTAL HOMES IN LATHROP</h4>
+            <div class="blog-card-date">04/02/26</div>
+            <span class="blog-card-link">READ MORE</span>
+          </div>
+        </a>
+
+      </div>
+
       <!-- Pagination -->
       <div class="blog-pagination" id="blogPagination">
         <a href="#page-1" class="pagination-btn disabled" id="pageBtnPrev" data-page="prev" aria-label="Previous page">&lt;</a>
@@ -1994,6 +2071,7 @@
         <a href="#page-4" class="pagination-btn" id="pageBtn4" data-page="4">4</a>
         <a href="#page-5" class="pagination-btn" id="pageBtn5" data-page="5">5</a>
         <a href="#page-6" class="pagination-btn" id="pageBtn6" data-page="6">6</a>
+        <a href="#page-7" class="pagination-btn" id="pageBtn7" data-page="7">7</a>
         <span class="pagination-ellipsis">...</span>
         <a href="#page-19" class="pagination-btn" data-page="19">19</a>
         <a href="#page-2" class="pagination-btn" id="pageBtnNext" data-page="next" aria-label="Next page">&gt;</a>
@@ -2333,12 +2411,14 @@
       const page4 = document.getElementById('blog-page-4');
       const page5 = document.getElementById('blog-page-5');
       const page6 = document.getElementById('blog-page-6');
+      const page7 = document.getElementById('blog-page-7');
       const pageBtn1 = document.getElementById('pageBtn1');
       const pageBtn2 = document.getElementById('pageBtn2');
       const pageBtn3 = document.getElementById('pageBtn3');
       const pageBtn4 = document.getElementById('pageBtn4');
       const pageBtn5 = document.getElementById('pageBtn5');
       const pageBtn6 = document.getElementById('pageBtn6');
+      const pageBtn7 = document.getElementById('pageBtn7');
       const pagePrev = document.getElementById('pageBtnPrev');
       const pageNext = document.getElementById('pageBtnNext');
       const blogSection = document.getElementById('blog-section');
@@ -2346,13 +2426,43 @@
       let currentPage = 1;
 
       function switchPage(pageNumber, smoothScroll = true) {
-        if (pageNumber === 6) {
+        if (pageNumber === 7) {
+          if (page1) page1.style.display = 'none';
+          if (page2) page2.style.display = 'none';
+          if (page3) page3.style.display = 'none';
+          if (page4) page4.style.display = 'none';
+          if (page5) page5.style.display = 'none';
+          if (page6) page6.style.display = 'none';
+          if (page7) page7.style.display = 'grid';
+
+          if (pageBtn1) pageBtn1.classList.remove('active');
+          if (pageBtn2) pageBtn2.classList.remove('active');
+          if (pageBtn3) pageBtn3.classList.remove('active');
+          if (pageBtn4) pageBtn4.classList.remove('active');
+          if (pageBtn5) pageBtn5.classList.remove('active');
+          if (pageBtn6) pageBtn6.classList.remove('active');
+          if (pageBtn7) pageBtn7.classList.add('active');
+
+          if (pagePrev) {
+            pagePrev.classList.remove('disabled');
+            pagePrev.setAttribute('href', '#page-6');
+          }
+          if (pageNext) {
+            pageNext.classList.add('disabled');
+          }
+
+          currentPage = 7;
+          try {
+            history.replaceState(null, '', '#page-7');
+          } catch(e) {}
+        } else if (pageNumber === 6) {
           if (page1) page1.style.display = 'none';
           if (page2) page2.style.display = 'none';
           if (page3) page3.style.display = 'none';
           if (page4) page4.style.display = 'none';
           if (page5) page5.style.display = 'none';
           if (page6) page6.style.display = 'grid';
+          if (page7) page7.style.display = 'none';
 
           if (pageBtn1) pageBtn1.classList.remove('active');
           if (pageBtn2) pageBtn2.classList.remove('active');
@@ -2360,13 +2470,15 @@
           if (pageBtn4) pageBtn4.classList.remove('active');
           if (pageBtn5) pageBtn5.classList.remove('active');
           if (pageBtn6) pageBtn6.classList.add('active');
+          if (pageBtn7) pageBtn7.classList.remove('active');
 
           if (pagePrev) {
             pagePrev.classList.remove('disabled');
             pagePrev.setAttribute('href', '#page-5');
           }
           if (pageNext) {
-            pageNext.classList.add('disabled');
+            pageNext.classList.remove('disabled');
+            pageNext.setAttribute('href', '#page-7');
           }
 
           currentPage = 6;
@@ -2380,6 +2492,7 @@
           if (page4) page4.style.display = 'none';
           if (page5) page5.style.display = 'grid';
           if (page6) page6.style.display = 'none';
+          if (page7) page7.style.display = 'none';
 
           if (pageBtn1) pageBtn1.classList.remove('active');
           if (pageBtn2) pageBtn2.classList.remove('active');
@@ -2387,6 +2500,7 @@
           if (pageBtn4) pageBtn4.classList.remove('active');
           if (pageBtn5) pageBtn5.classList.add('active');
           if (pageBtn6) pageBtn6.classList.remove('active');
+          if (pageBtn7) pageBtn7.classList.remove('active');
 
           if (pagePrev) {
             pagePrev.classList.remove('disabled');
@@ -2408,6 +2522,7 @@
           if (page4) page4.style.display = 'grid';
           if (page5) page5.style.display = 'none';
           if (page6) page6.style.display = 'none';
+          if (page7) page7.style.display = 'none';
 
           if (pageBtn1) pageBtn1.classList.remove('active');
           if (pageBtn2) pageBtn2.classList.remove('active');
@@ -2415,6 +2530,7 @@
           if (pageBtn4) pageBtn4.classList.add('active');
           if (pageBtn5) pageBtn5.classList.remove('active');
           if (pageBtn6) pageBtn6.classList.remove('active');
+          if (pageBtn7) pageBtn7.classList.remove('active');
 
           if (pagePrev) {
             pagePrev.classList.remove('disabled');
@@ -2436,6 +2552,7 @@
           if (page4) page4.style.display = 'none';
           if (page5) page5.style.display = 'none';
           if (page6) page6.style.display = 'none';
+          if (page7) page7.style.display = 'none';
 
           if (pageBtn1) pageBtn1.classList.remove('active');
           if (pageBtn2) pageBtn2.classList.remove('active');
@@ -2443,6 +2560,7 @@
           if (pageBtn4) pageBtn4.classList.remove('active');
           if (pageBtn5) pageBtn5.classList.remove('active');
           if (pageBtn6) pageBtn6.classList.remove('active');
+          if (pageBtn7) pageBtn7.classList.remove('active');
 
           if (pagePrev) {
             pagePrev.classList.remove('disabled');
@@ -2464,6 +2582,7 @@
           if (page4) page4.style.display = 'none';
           if (page5) page5.style.display = 'none';
           if (page6) page6.style.display = 'none';
+          if (page7) page7.style.display = 'none';
 
           if (pageBtn1) pageBtn1.classList.remove('active');
           if (pageBtn2) pageBtn2.classList.add('active');
@@ -2471,6 +2590,7 @@
           if (pageBtn4) pageBtn4.classList.remove('active');
           if (pageBtn5) pageBtn5.classList.remove('active');
           if (pageBtn6) pageBtn6.classList.remove('active');
+          if (pageBtn7) pageBtn7.classList.remove('active');
 
           if (pagePrev) {
             pagePrev.classList.remove('disabled');
@@ -2492,6 +2612,7 @@
           if (page4) page4.style.display = 'none';
           if (page5) page5.style.display = 'none';
           if (page6) page6.style.display = 'none';
+          if (page7) page7.style.display = 'none';
 
           if (pageBtn1) pageBtn1.classList.add('active');
           if (pageBtn2) pageBtn2.classList.remove('active');
@@ -2499,6 +2620,7 @@
           if (pageBtn4) pageBtn4.classList.remove('active');
           if (pageBtn5) pageBtn5.classList.remove('active');
           if (pageBtn6) pageBtn6.classList.remove('active');
+          if (pageBtn7) pageBtn7.classList.remove('active');
 
           if (pagePrev) {
             pagePrev.classList.add('disabled');
@@ -2541,15 +2663,19 @@
             switchPage(5);
           } else if (target === '6') {
             switchPage(6);
+          } else if (target === '7') {
+            switchPage(7);
           } else if (target === 'prev') {
             if (currentPage > 1) switchPage(currentPage - 1);
           } else if (target === 'next') {
-            if (currentPage < 6) switchPage(currentPage + 1);
+            if (currentPage < 7) switchPage(currentPage + 1);
           }
         });
       });
 
-      if (window.location.hash === '#page-6' || window.location.search.indexOf('page=6') !== -1) {
+      if (window.location.hash === '#page-7' || window.location.search.indexOf('page=7') !== -1) {
+        switchPage(7, false);
+      } else if (window.location.hash === '#page-6' || window.location.search.indexOf('page=6') !== -1) {
         switchPage(6, false);
       } else if (window.location.hash === '#page-5' || window.location.search.indexOf('page=5') !== -1) {
         switchPage(5, false);
