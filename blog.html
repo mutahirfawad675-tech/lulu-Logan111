@@ -238,21 +238,35 @@
     }
 
     .nav-logo-wrap {
+      flex-shrink: 0;
+      text-align: center;
+      padding-top: 15px;
+    }
+
+    .nav-logo-wrap a {
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding-top: 12px;
     }
 
-    .nav-logo {
-      height: 60px;
+    .nav-logo-wrap img {
+      height: 55px;
+      max-height: 55px;
       width: auto;
-      transition: filter 0.35s ease;
+      object-fit: contain;
+      transition: opacity 0.3s ease;
     }
 
-    #global-navbar:not(.scrolled) .nav-logo {
-      filter: brightness(0) invert(1);
+    .nav-logo-wrap .logo-dark {
+      display: none;
+    }
+
+    #global-navbar.scrolled .nav-logo-wrap .logo-light {
+      display: none;
+    }
+
+    #global-navbar.scrolled .nav-logo-wrap .logo-dark {
+      display: block;
     }
 
     .nav-phone {
@@ -1456,8 +1470,9 @@
 
       <!-- Center Logo -->
       <div class="nav-logo-wrap">
-        <a href="index.html">
-          <img src="images/logo-header.png" alt="Just 1 Real Estate - Lulu Logan" class="nav-logo">
+        <a href="index.html" aria-label="Just 1 Real Estate">
+          <img src="images/logo-light.png" alt="Just 1 Real Estate" class="logo-light">
+          <img src="images/logo-dark.png" alt="Just 1 Real Estate" class="logo-dark">
         </a>
       </div>
 
