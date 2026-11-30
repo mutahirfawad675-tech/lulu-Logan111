@@ -1,0 +1,1925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog | Mountain House &amp; Tracy Real Estate | Just 1 Real Estate</title>
+  <meta name="description" content="Explore the latest trends, neighborhood guides, and real estate insights in Mountain House, Tracy, Tri-Valley, and Central Valley on the Just 1 Real Estate community blog.">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/card-logo.jpg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       CSS VARIABLES & BASE STYLES
+       ========================================================================== */
+    :root {
+      --primary-font: 'Tenor Sans', sans-serif;
+      --body-font: 'Montserrat', sans-serif;
+      --bg-dark: #121212;
+      --bg-card: #ffffff;
+      --text-main: #222222;
+      --text-muted: #666666;
+      --white: #ffffff;
+      --black: #000000;
+      --accent: #3BB9CA;
+      --accent-hover: #329ea8;
+      --border-color: #e5e5e5;
+      --transition-smooth: all 0.3s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--body-font);
+      color: var(--text-main);
+      background-color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transition-smooth);
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      image-rendering: -webkit-optimize-contrast;
+      backface-visibility: hidden;
+    }
+
+    .container {
+      max-width: 1282px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Buttons */
+    .btn-teal {
+      background-color: var(--accent);
+      color: var(--white);
+      border: 1px solid var(--accent);
+      padding: 14px 34px;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 500;
+      display: inline-block;
+      cursor: pointer;
+      text-align: center;
+      transition: var(--transition-smooth);
+    }
+
+    .btn-teal:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: var(--white);
+    }
+
+    .btn-white-teal {
+      background-color: var(--white);
+      color: var(--accent);
+      border: 1px solid var(--white);
+      padding: 14px 34px;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 600;
+      display: inline-block;
+      cursor: pointer;
+      text-align: center;
+      transition: var(--transition-smooth);
+    }
+
+    .btn-white-teal:hover {
+      background-color: var(--accent);
+      color: var(--white);
+      border-color: var(--accent);
+    }
+
+    /* ==========================================================================
+       1. GLOBAL NAVIGATION BAR
+       ========================================================================== */
+    #global-navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 90px;
+      z-index: 1000;
+      background-color: transparent;
+      color: var(--white);
+      transition: background-color 0.35s ease, box-shadow 0.35s ease, color 0.35s ease;
+    }
+
+    #global-navbar.scrolled {
+      background-color: var(--white);
+      color: var(--black);
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      height: 100%;
+      padding: 0 42px;
+      box-sizing: border-box;
+      max-width: 100%;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      list-style: none;
+      height: 90px;
+    }
+
+    .nav-item {
+      position: relative;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .nav-link {
+      color: inherit;
+      padding: 10px 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    .nav-item:hover > .nav-link::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    .dropdown-arrow {
+      font-size: 8px;
+      transition: transform 0.25s ease;
+    }
+
+    .nav-item:hover .dropdown-arrow {
+      transform: rotate(180deg);
+    }
+
+    /* Dropdown Menus */
+    .nav-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: var(--white);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      min-width: 220px;
+      padding: 12px 0;
+      list-style: none;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+      z-index: 100;
+    }
+
+    .nav-item:hover .nav-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .nav-dropdown li a {
+      display: block;
+      padding: 10px 24px;
+      color: #333333;
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: all 0.25s ease;
+    }
+
+    .nav-dropdown li a:hover,
+    .nav-dropdown li a.active {
+      background-color: #f7f7f7;
+      color: var(--accent);
+    }
+
+    .nav-logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-top: 12px;
+    }
+
+    .nav-logo {
+      height: 60px;
+      width: auto;
+      transition: filter 0.35s ease;
+    }
+
+    #global-navbar:not(.scrolled) .nav-logo {
+      filter: brightness(0) invert(1);
+    }
+
+    .nav-phone {
+      font-family: var(--body-font);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    .nav-item-hamburger {
+      display: flex;
+      align-items: center;
+      margin-left: -6px;
+    }
+
+    .hamburger-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 24px;
+      height: 16px;
+      padding: 0;
+      color: #ffffff;
+    }
+
+    .hamburger-btn span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background-color: #ffffff;
+      transition: background-color 0.25s ease;
+    }
+
+    #global-navbar.scrolled .hamburger-btn span {
+      background-color: #222222;
+    }
+
+    .hamburger-btn:hover span {
+      background-color: var(--accent) !important;
+    }
+
+    /* Slide-out Menu */
+    .sidemenu-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(0, 0, 0, 0.6);
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition-smooth);
+    }
+
+    .sidemenu-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .sidemenu {
+      position: fixed;
+      top: 0;
+      right: -420px;
+      width: 400px;
+      max-width: 90vw;
+      height: 100vh;
+      background-color: #111111;
+      color: var(--white);
+      z-index: 2001;
+      overflow-y: auto;
+      padding: 30px;
+      transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .sidemenu.open {
+      right: 0;
+    }
+
+    .sidemenu-close {
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 32px;
+      line-height: 1;
+      cursor: pointer;
+      float: right;
+      margin-bottom: 20px;
+    }
+
+    .sidemenu-close:hover {
+      color: var(--accent);
+    }
+
+    .sidemenu-holder {
+      clear: both;
+      margin-top: 30px;
+    }
+
+    .sidemenu-title {
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #999999;
+      margin-bottom: 24px;
+    }
+
+    .section-options {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .section-options .option a {
+      font-family: var(--primary-font);
+      font-size: 20px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--white);
+      display: block;
+      transition: color 0.2s;
+    }
+
+    .section-options .option a:hover,
+    .section-options .option a.active {
+      color: var(--accent);
+    }
+
+    .section-options .sub-nav-container .sub-nav ul {
+      list-style: none;
+      padding-left: 18px;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .section-options .sub-nav-container .sub-nav-link {
+      font-family: var(--body-font) !important;
+      font-size: 13px !important;
+      letter-spacing: 1px !important;
+      color: #cccccc !important;
+    }
+
+    .section-options .sub-nav-container .sub-nav-link:hover {
+      color: var(--accent) !important;
+    }
+
+    /* ==========================================================================
+       2. HERO SECTION
+       ========================================================================== */
+    #blog-hero {
+      position: relative;
+      height: 600px;
+      min-height: 500px;
+      background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('images/blog-hero.jpg');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--white);
+    }
+
+    .hero-content {
+      z-index: 2;
+      max-width: 900px;
+      padding: 0 20px;
+    }
+
+    .hero-title {
+      font-family: var(--primary-font);
+      font-size: 55px;
+      font-weight: 400;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin: 0;
+      line-height: 1.15;
+    }
+
+    /* ==========================================================================
+       3. BLOG POSTS GRID
+       ========================================================================== */
+    #blog-section {
+      padding: 96px 0 60px;
+      background-color: var(--white);
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 50px 30px;
+      margin-bottom: 60px;
+    }
+
+    .blog-card {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--white);
+      color: var(--black);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .blog-card-img-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 65%;
+      overflow: hidden;
+      background-color: #f0f0f0;
+    }
+
+    .blog-card-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .blog-card:hover .blog-card-img {
+      transform: scale(1.03);
+    }
+
+    .blog-card-content {
+      padding: 30px 0 10px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .blog-card-title {
+      font-family: var(--primary-font);
+      font-size: 21px;
+      line-height: 1.4;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      font-weight: 400;
+      color: #000000;
+      margin-bottom: 14px;
+      transition: color 0.25s ease;
+    }
+
+    .blog-card:hover .blog-card-title {
+      color: var(--accent);
+    }
+
+    .blog-card-date {
+      font-family: var(--body-font);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #777777;
+      margin-bottom: 22px;
+    }
+
+    .blog-card-link {
+      font-family: var(--body-font);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--black);
+      position: relative;
+      display: inline-block;
+      align-self: flex-start;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--black);
+      transition: all 0.25s ease;
+    }
+
+    .blog-card:hover .blog-card-link {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* ==========================================================================
+       4. PAGINATION
+       ========================================================================== */
+    .blog-pagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 40px 0 80px;
+    }
+
+    .pagination-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 42px;
+      height: 42px;
+      padding: 0 10px;
+      border: 1px solid #e0e0e0;
+      background-color: var(--white);
+      color: var(--black);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+
+    .pagination-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .pagination-btn.active {
+      background-color: var(--accent);
+      color: var(--white);
+      border-color: var(--accent);
+    }
+
+    .pagination-ellipsis {
+      padding: 0 8px;
+      color: #888888;
+      font-size: 14px;
+    }
+
+    /* ==========================================================================
+       5. MARKET TREND SECTION
+       ========================================================================== */
+    #market-trend-section {
+      padding: 96px 0;
+      background-color: #fafafa;
+      border-top: 1px solid #eeeeee;
+      border-bottom: 1px solid #eeeeee;
+    }
+
+    .market-trend-title {
+      font-family: var(--primary-font);
+      font-size: 40px;
+      font-weight: 400;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-align: center;
+      color: #000000;
+      margin-bottom: 60px;
+    }
+
+    .market-trend-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px;
+      max-width: 1282px;
+      margin: 0 auto;
+    }
+
+    .market-trend-card {
+      background-color: var(--white);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .market-trend-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .market-trend-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 480px;
+      background-color: #f5f5f5;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .market-trend-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background-color: #ffffff;
+      transition: transform 0.4s ease;
+    }
+
+    .market-trend-card:hover .market-trend-img {
+      transform: scale(1.02);
+    }
+
+    .market-trend-content {
+      padding: 30px 32px 36px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .market-trend-heading {
+      font-family: var(--primary-font);
+      font-size: 18px;
+      line-height: 1.45;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      font-weight: 400;
+      color: #000000;
+      margin-bottom: 14px;
+    }
+
+    .market-trend-date {
+      font-size: 13px;
+      color: #888888;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .market-trend-content .btn-teal {
+      align-self: flex-start;
+      margin-top: auto;
+    }
+
+    /* ==========================================================================
+       6. EXCLUSIVE LISTINGS NEWSLETTER BANNER
+       ========================================================================== */
+    #exclusive-listings-section {
+      background-color: #000000;
+      color: var(--white);
+      padding: 96px 0;
+      text-align: center;
+    }
+
+    .newsletter-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .newsletter-title {
+      font-family: var(--primary-font);
+      font-size: 38px;
+      font-weight: 400;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .newsletter-subtitle {
+      font-family: var(--body-font);
+      font-size: 15px;
+      color: #cccccc;
+      margin-bottom: 40px;
+      letter-spacing: 0.5px;
+    }
+
+    .newsletter-form-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .newsletter-input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--white);
+      color: var(--white);
+      padding: 12px 14px;
+      font-size: 14px;
+      font-family: var(--body-font);
+      width: 260px;
+      outline: none;
+      transition: border-color 0.25s ease;
+    }
+
+    .newsletter-input:focus {
+      border-bottom-color: var(--accent);
+    }
+
+    .newsletter-input::placeholder {
+      color: #aaaaaa;
+      text-transform: uppercase;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    .newsletter-submit-btn {
+      background-color: var(--white);
+      color: var(--accent);
+      border: 1px solid var(--white);
+      padding: 14px 40px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .newsletter-submit-btn:hover {
+      background-color: var(--accent);
+      color: var(--white);
+      border-color: var(--accent);
+    }
+
+    .newsletter-disclaimer {
+      max-width: 760px;
+      margin: 20px auto 0;
+      text-align: left;
+      font-size: 12px;
+      line-height: 1.6;
+      color: #999999;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .newsletter-disclaimer input[type="checkbox"] {
+      margin-top: 3px;
+      accent-color: var(--accent);
+    }
+
+    .newsletter-disclaimer a {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    /* ==========================================================================
+       7. WORK WITH US PARALLAX SECTION
+       ========================================================================== */
+    #featured-workwithus {
+      position: relative !important;
+      background-image: url('images/workwithus-bg.jpg') !important;
+      background-size: cover !important;
+      background-position: center center !important;
+      background-attachment: fixed !important;
+      background-repeat: no-repeat !important;
+      color: #FFFFFF !important;
+      text-align: center !important;
+      min-height: 680px !important;
+      box-sizing: border-box !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      padding: 120px 24px !important;
+    }
+
+    #featured-workwithus::before {
+      content: '' !important;
+      position: absolute !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      background: rgba(0, 0, 0, 0.45) !important;
+      z-index: 1 !important;
+    }
+
+    .workwithus-content {
+      position: relative !important;
+      z-index: 2 !important;
+      max-width: 680px !important;
+      margin: 0 auto !important;
+    }
+
+    .workwithus-title {
+      font-family: var(--primary-font) !important;
+      font-size: 42px !important;
+      font-weight: 400 !important;
+      letter-spacing: 2px !important;
+      text-transform: uppercase !important;
+      margin: 0 0 20px !important;
+      line-height: 1.2 !important;
+    }
+
+    .workwithus-desc {
+      font-family: var(--body-font) !important;
+      font-size: 15px !important;
+      font-weight: 400 !important;
+      line-height: 1.8 !important;
+      letter-spacing: 0.5px !important;
+      color: #f0f0f0 !important;
+      margin: 0 0 36px !important;
+    }
+
+    .workwithus-btn {
+      display: inline-block !important;
+      background-color: #FFFFFF !important;
+      color: #38B2C4 !important;
+      font-family: var(--body-font) !important;
+      font-size: 13px !important;
+      font-weight: 600 !important;
+      letter-spacing: 2px !important;
+      text-transform: uppercase !important;
+      padding: 16px 42px !important;
+      text-decoration: none !important;
+      transition: all 0.3s ease !important;
+      border: 1px solid #FFFFFF !important;
+    }
+
+    .workwithus-btn:hover {
+      background-color: #38B2C4 !important;
+      color: #ffffff !important;
+      border-color: #38B2C4 !important;
+    }
+
+    /* ==========================================================================
+       8. GLOBAL FOOTER
+       ========================================================================== */
+    #global-footer {
+      background-color: var(--white);
+      color: var(--black);
+      padding: 96px 0 40px;
+      border-top: 1px solid #eeeeee;
+    }
+
+    .footer-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .footer-info-wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 60px;
+      margin-bottom: 60px;
+    }
+
+    .footer-contact-col {
+      width: 50%;
+    }
+
+    .footer-brand-title {
+      font-family: var(--primary-font);
+      font-size: 26px;
+      font-weight: 400;
+      letter-spacing: 1px;
+      margin-bottom: 24px;
+    }
+
+    .footer-contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      font-size: 13px;
+    }
+
+    .footer-contact-item span.label {
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 1px;
+      display: block;
+      margin-bottom: 4px;
+      color: #888888;
+    }
+
+    .footer-contact-item a {
+      color: var(--black);
+      transition: color 0.2s;
+    }
+
+    .footer-contact-item a:hover {
+      color: var(--accent);
+    }
+
+    .footer-newsletter-col {
+      width: 50%;
+    }
+
+    .footer-newsletter-title {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .footer-newsletter-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .footer-input-underline {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid var(--black);
+      padding: 10px 0;
+      font-size: 14px;
+      font-family: var(--body-font);
+      outline: none;
+      background: transparent;
+    }
+
+    .footer-disclaimer-text {
+      font-size: 11px;
+      line-height: 1.6;
+      color: #777777;
+    }
+
+    .footer-newsletter-btn {
+      align-self: flex-start;
+      margin-top: 10px;
+    }
+
+    .footer-compliance-row {
+      margin-top: 40px;
+      padding-top: 30px;
+      border-top: 1px solid #eeeeee;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .footer-logos-wrap {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .footer-realtor-logo {
+      height: 40px;
+      width: auto;
+    }
+
+    .footer-disclaimer-lead {
+      font-size: 12px;
+      line-height: 1.6;
+      color: #666666;
+    }
+
+    .footer-bottom-bar {
+      margin-top: 30px;
+      padding-top: 24px;
+      border-top: 1px solid #eeeeee;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 12px;
+      color: #666666;
+    }
+
+    .footer-social-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-social-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.2s;
+    }
+
+    .footer-social-btn:hover {
+      opacity: 0.85;
+    }
+
+    .footer-social-btn svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    /* ==========================================================================
+       9. MODALS & FLOATING CONTROLS
+       ========================================================================== */
+    .mobile-contact-pill {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      z-index: 999;
+      background-color: var(--accent);
+      color: var(--white);
+      padding: 12px 24px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      box-shadow: 0 4px 15px rgba(59, 185, 202, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      border: none;
+      transition: background-color 0.25s;
+    }
+
+    .mobile-contact-pill:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .accessibility-floating-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 999;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--white);
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+      border: 1px solid #e0e0e0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .accessibility-floating-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: #222222;
+    }
+
+    /* Modal Overlay & Card */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(0, 0, 0, 0.7);
+      z-index: 3000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background-color: var(--white);
+      max-width: 580px;
+      width: 100%;
+      padding: 40px;
+      position: relative;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: none;
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: #999999;
+    }
+
+    .modal-close-btn:hover {
+      color: var(--black);
+    }
+
+    .modal-title {
+      font-family: var(--primary-font);
+      font-size: 26px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .modal-input-wrap {
+      margin-bottom: 18px;
+    }
+
+    .modal-input-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #666666;
+      margin-bottom: 6px;
+    }
+
+    .modal-input-underline {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid #cccccc;
+      padding: 8px 0;
+      font-size: 14px;
+      font-family: var(--body-font);
+      outline: none;
+    }
+
+    .modal-input-underline:focus {
+      border-bottom-color: var(--accent);
+    }
+
+    .modal-select-field {
+      width: 100%;
+      border: 1px solid #cccccc;
+      padding: 10px;
+      font-size: 14px;
+      font-family: var(--body-font);
+      background-color: var(--white);
+      outline: none;
+    }
+
+    .modal-consent-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 11px;
+      color: #777777;
+      margin: 20px 0;
+    }
+
+    .modal-consent-wrap input[type="checkbox"] {
+      margin-top: 3px;
+      accent-color: var(--accent);
+    }
+
+    .modal-submit-btn {
+      width: 100%;
+      background-color: var(--accent);
+      color: var(--white);
+      border: none;
+      padding: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.25s;
+    }
+
+    .modal-submit-btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    /* Success State */
+    .modal-success-state {
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    .modal-success-state .success-icon {
+      font-size: 48px;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    /* Cookie Consent */
+    .cookie-consent-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background-color: #1a1a1a;
+      color: var(--white);
+      padding: 16px 24px;
+      z-index: 2500;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2);
+      font-size: 12px;
+    }
+
+    .cookie-consent-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .cookie-consent-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .cookie-btn {
+      padding: 8px 18px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid #666666;
+      background: transparent;
+      color: var(--white);
+      transition: all 0.2s;
+    }
+
+    .cookie-btn-accept {
+      background-color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .cookie-btn-accept:hover {
+      background-color: var(--accent-hover);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE DESIGN
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .nav-container {
+        padding: 0 20px;
+      }
+      .nav-group.desktop-only {
+        display: none;
+      }
+      .blog-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .market-trend-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-info-wrap {
+        flex-direction: column;
+        gap: 40px;
+      }
+      .footer-contact-col, .footer-newsletter-col {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 34px;
+      }
+      .newsletter-title {
+        font-size: 26px;
+      }
+      .newsletter-input {
+        width: 100%;
+      }
+      .market-trend-title {
+        font-size: 30px;
+      }
+      .workwithus-title {
+        font-size: 32px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================================================
+       0. SIDE-MENU (MOBILE & DESKTOP HAMBURGER)
+       ========================================================================== -->
+  <div class="sidemenu-overlay" id="sideMenuOverlay"></div>
+  <div id="global-sidemenu" class="sidemenu" aria-hidden="true">
+    <div class="sidemenu-wrapper">
+      <button class="toggle sidemenu-close" id="sideMenuClose" aria-label="Close menu">&times;</button>
+      <div class="sidemenu-holder">
+        <div class="sidemenu-title">Lulu Logan Group, powered by Just 1 Real Estate</div>
+        <ul class="section-options">
+          <li class="option"><a href="index.html">Home</a></li>
+          <li class="option"><a href="about-us.html">About Us</a></li>
+          <li class="option sub-nav-container">
+            <a href="featured-listings.html" class="link main-nav">Properties</a>
+            <div class="sub-nav">
+              <ul>
+                <li><a href="featured-listings.html" class="link sub-nav-link">Featured Listings</a></li>
+                <li><a href="past-transactions.html" class="link sub-nav-link">Past Transactions</a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="option sub-nav-container">
+            <a href="tri-valley.html" class="link main-nav">Home Search</a>
+            <div class="sub-nav">
+              <ul>
+                <li><a href="tri-valley.html" class="link sub-nav-link">Tri Valley</a></li>
+                <li><a href="tri-valley.html#pleasanton" class="link sub-nav-link">Pleasanton</a></li>
+                <li><a href="tri-valley.html#livermore" class="link sub-nav-link">Livermore</a></li>
+                <li><a href="tri-valley.html#dublin" class="link sub-nav-link">Dublin</a></li>
+                <li><a href="central-valley.html" class="link sub-nav-link">Central Valley</a></li>
+                <li><a href="central-valley.html#mountain-house" class="link sub-nav-link">Mountain House</a></li>
+                <li><a href="central-valley.html#tracy" class="link sub-nav-link">Tracy</a></li>
+                <li><a href="central-valley.html#lathrop" class="link sub-nav-link">Lathrop</a></li>
+                <li><a href="central-valley.html#manteca" class="link sub-nav-link">Manteca</a></li>
+                <li><a href="central-valley.html#lodi" class="link sub-nav-link">Lodi</a></li>
+                <li><a href="greater-sacramento.html#el-dorado-hills" class="link sub-nav-link">El Dorado Hills</a></li>
+                <li><a href="greater-sacramento.html#folsom" class="link sub-nav-link">Folsom</a></li>
+                <li><a href="greater-sacramento.html#roseville" class="link sub-nav-link">Roseville</a></li>
+                <li><a href="featured-listings.html" class="link sub-nav-link">Search All</a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="option"><a href="selling.html">Home Valuation</a></li>
+          <li class="option sub-nav-container">
+            <a href="tri-valley.html" class="link main-nav">Neighborhoods</a>
+            <div class="sub-nav">
+              <ul>
+                <li><a href="tri-valley.html" class="link sub-nav-link">Tri Valley</a></li>
+                <li><a href="central-valley.html" class="link sub-nav-link">Central Valley</a></li>
+                <li><a href="greater-sacramento.html" class="link sub-nav-link">Greater Sacramento</a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="option"><a href="testimonials.html">Testimonials</a></li>
+          <li class="option sub-nav-container">
+            <a href="buying.html" class="link main-nav">Resources</a>
+            <div class="sub-nav">
+              <ul>
+                <li><a href="buying.html" class="link sub-nav-link">Buying Services</a></li>
+                <li><a href="selling.html" class="link sub-nav-link">SELLING</a></li>
+                <li><a href="knowledge-center.html" class="link sub-nav-link">Knowledge Center</a></li>
+                <li><a href="about-us.html" class="link sub-nav-link">Just 1 Real Estate</a></li>
+                <li><a href="just-1-network.html" class="link sub-nav-link">Just 1 Network</a></li>
+                <li><a href="about-us.html#services" class="link sub-nav-link">Next Era Home Services</a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="option"><a href="new-construction.html">New Construction</a></li>
+          <li class="option sub-nav-container">
+            <a href="just-1-network.html" class="link main-nav">Media</a>
+            <div class="sub-nav">
+              <ul>
+                <li><a href="just-1-network.html#channel" class="link sub-nav-link">The Just 1™ Channel</a></li>
+                <li><a href="just-1-network.html#podcast" class="link sub-nav-link">Podcast</a></li>
+                <li><a href="just-1-network.html#press" class="link sub-nav-link">Press</a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="option"><a href="blog.html" class="active">Blog</a></li>
+          <li class="option"><a href="just-1-network.html">Just 1 Minute</a></li>
+          <li class="option"><a href="contact-us.html">Contact Us</a></li>
+          <li class="option"><a href="featured-listings.html">My Search Portal</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       1. GLOBAL NAVIGATION BAR
+       ========================================================================== -->
+  <nav id="global-navbar">
+    <div class="nav-container">
+      
+      <!-- Left Nav Links -->
+      <ul class="nav-group desktop-only">
+        <li class="nav-item">
+          <a href="about-us.html" class="nav-link">
+            ABOUT <span class="dropdown-arrow">&#9662;</span>
+          </a>
+          <ul class="nav-dropdown">
+            <li><a href="about-us.html">About Us</a></li>
+            <li><a href="testimonials.html">Testimonials</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a href="selling.html" class="nav-link">SELLING</a>
+        </li>
+        <li class="nav-item">
+          <a href="buying.html" class="nav-link">
+            BUYING <span class="dropdown-arrow">&#9662;</span>
+          </a>
+          <ul class="nav-dropdown">
+            <li><a href="buying.html">Buying Services</a></li>
+            <li><a href="featured-listings.html">Featured Listings</a></li>
+            <li><a href="past-transactions.html">Past Transactions</a></li>
+            <li><a href="new-construction.html">New Construction</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a href="tri-valley.html" class="nav-link">
+            NEIGHBORHOODS <span class="dropdown-arrow">&#9662;</span>
+          </a>
+          <ul class="nav-dropdown">
+            <li><a href="tri-valley.html">Tri Valley</a></li>
+            <li><a href="central-valley.html">Central Valley</a></li>
+            <li><a href="greater-sacramento.html">Greater Sacramento</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <!-- Center Logo -->
+      <div class="nav-logo-wrap">
+        <a href="index.html">
+          <img src="images/logo-header.png" alt="Just 1 Real Estate - Lulu Logan" class="nav-logo">
+        </a>
+      </div>
+
+      <!-- Right Nav Links -->
+      <ul class="nav-group">
+        <li class="nav-item desktop-only">
+          <a href="knowledge-center.html" class="nav-link">
+            KNOWLEDGE CENTER <span class="dropdown-arrow">&#9662;</span>
+          </a>
+          <ul class="nav-dropdown">
+            <li><a href="knowledge-center.html">Knowledge Center</a></li>
+            <li><a href="blog.html" class="active">Blog</a></li>
+          </ul>
+        </li>
+        <li class="nav-item desktop-only">
+          <a href="just-1-network.html" class="nav-link">JUST 1 NETWORK</a>
+        </li>
+        <li class="nav-item desktop-only">
+          <a href="contact-us.html" class="nav-link" data-open-contact-modal>CONTACT US</a>
+        </li>
+        <li class="nav-item desktop-only">
+          <a href="tel:6692220704" class="nav-link nav-phone">(669) 222-0704</a>
+        </li>
+        <li class="nav-item nav-item-hamburger">
+          <button class="hamburger-btn" id="hamburgerBtn" aria-label="Open menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </li>
+      </ul>
+
+    </div>
+  </nav>
+
+  <!-- ==========================================================================
+       2. HERO SECTION
+       ========================================================================== -->
+  <section id="blog-hero">
+    <div class="hero-content">
+      <h1 class="hero-title">BLOG</h1>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       3. BLOG POSTS GRID (PAGE 1)
+       ========================================================================== -->
+  <section id="blog-section">
+    <div class="container">
+      
+      <div class="blog-grid">
+        
+        <!-- Blog Card 1 -->
+        <a href="https://just1realestate.com/blog/where-to-eat-in-mountain-house-and-where-the-next-restaurants-are-going" class="blog-card">
+          <div class="blog-card-img-wrap">
+            <img src="images/blog-1.avif" alt="A welcoming local dining setting in Mountain House, California." class="blog-card-img" loading="lazy">
+          </div>
+          <div class="blog-card-content">
+            <h4 class="blog-card-title">WHERE TO EAT IN MOUNTAIN HOUSE, AND WHERE THE NEXT RESTAURANTS ARE GOING</h4>
+            <div class="blog-card-date">11/26/26</div>
+            <span class="blog-card-link">READ MORE</span>
+          </div>
+        </a>
+
+        <!-- Blog Card 2 -->
+        <a href="https://just1realestate.com/blog/downtown-mantecas-ace-stop-and-how-to-price-a-home-near-it" class="blog-card">
+          <div class="blog-card-img-wrap">
+            <img src="images/blog-2.avif" alt="A teak dining set on a pale paved backyard terrace beside an updated California home, framed by autumn foliage and a quiet garden wall." class="blog-card-img" loading="lazy">
+          </div>
+          <div class="blog-card-content">
+            <h4 class="blog-card-title">DOWNTOWN MANTECA'S ACE STOP, AND HOW TO PRICE A HOME NEAR IT</h4>
+            <div class="blog-card-date">11/19/26</div>
+            <span class="blog-card-link">READ MORE</span>
+          </div>
+        </a>
+
+        <!-- Blog Card 3 -->
+        <a href="https://just1realestate.com/blog/lathrops-december-runs-through-one-address-on-5th-street" class="blog-card">
+          <div class="blog-card-img-wrap">
+            <img src="images/blog-3.avif" alt="A quiet neighborhood courtyard at dusk with a wooden bench, pale stucco wall and a tree wrapped in warm white holiday lights." class="blog-card-img" loading="lazy">
+          </div>
+          <div class="blog-card-content">
+            <h4 class="blog-card-title">LATHROP'S DECEMBER RUNS THROUGH ONE ADDRESS ON 5TH STREET</h4>
+            <div class="blog-card-date">11/12/26</div>
+            <span class="blog-card-link">READ MORE</span>
+          </div>
+        </a>
+
+        <!-- Blog Card 4 -->
+        <a href="https://just1realestate.com/blog/buying-a-home-in-tracy-ca-a-local-guide-to-neighborhoods-commutes-and-value" class="blog-card">
+          <div class="blog-card-img-wrap">
+            <img src="images/blog-4.avif" alt="Modern white two-story home with a black garage door and geometric driveway at dusk." class="blog-card-img" loading="lazy">
+          </div>
+          <div class="blog-card-content">
+            <h4 class="blog-card-title">BUYING A HOME IN TRACY, CA: A LOCAL GUIDE TO NEIGHBORHOODS, COMMUTES, AND VALUE</h4>
+            <div class="blog-card-date">11/5/26</div>
+            <span class="blog-card-link">READ MORE</span>
+          </div>
+        </a>
+
+        <!-- Blog Card 5 -->
+        <a href="https://just1realestate.com/blog/ellis-got-its-shopping-center-first-the-pool-promised-next-door-is-finally-on-tracys-clock" class="blog-card">
+          <div class="blog-card-img-wrap">
+            <img src="images/blog-5.avif" alt="Contemporary two-story stucco home with a recessed wood entrance, concrete front walk, lawn and a sculptural redbud tree." class="blog-card-img" loading="lazy">
+          </div>
+          <div class="blog-card-content">
+            <h4 class="blog-card-title">ELLIS GOT ITS SHOPPING CENTER FIRST. THE POOL PROMISED NEXT DOOR IS FINALLY ON TRACY'S CLOCK.</h4>
+            <div class="blog-card-date">11/5/26</div>
+            <span class="blog-card-link">READ MORE</span>
+          </div>
+        </a>
+
+        <!-- Blog Card 6 -->
+        <a href="https://just1realestate.com/blog/mountain-house-is-splitting-its-courts-by-sport-heres-where-each-game-goes-this-fall" class="blog-card">
+          <div class="blog-card-img-wrap">
+            <img src="images/blog-6.avif" alt="Contemporary two-story stucco home across a deep lawn, with a concrete entry walk, stone-clad doorway and a spreading oak." class="blog-card-img" loading="lazy">
+          </div>
+          <div class="blog-card-content">
+            <h4 class="blog-card-title">MOUNTAIN HOUSE IS SPLITTING ITS COURTS BY SPORT. HERE'S WHERE EACH GAME GOES THIS FALL.</h4>
+            <div class="blog-card-date">10/29/26</div>
+            <span class="blog-card-link">READ MORE</span>
+          </div>
+        </a>
+
+      </div>
+
+      <!-- Pagination -->
+      <div class="blog-pagination">
+        <a href="#page-1" class="pagination-btn disabled" aria-label="Previous page">&lt;</a>
+        <a href="#page-1" class="pagination-btn active">1</a>
+        <a href="#page-2" class="pagination-btn">2</a>
+        <span class="pagination-ellipsis">...</span>
+        <a href="#page-19" class="pagination-btn">19</a>
+        <a href="#page-2" class="pagination-btn" aria-label="Next page">&gt;</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       4. MARKET TREND SECTION
+       ========================================================================== -->
+  <section id="market-trend-section">
+    <div class="container">
+      <h2 class="market-trend-title">MARKET TREND</h2>
+
+      <div class="market-trend-grid">
+        
+        <!-- Market Trend Card 1: Lathrop -->
+        <a href="https://www.instagram.com/reel/Dc6WF9jDmtP/" class="market-trend-card">
+          <div class="market-trend-img-wrap">
+            <img src="images/market-trend-1.avif" alt="Real estate market statistics: $607,500 median sales price, 12 home sales, 32 new listings, and zero days on market." class="market-trend-img" loading="lazy">
+          </div>
+          <div class="market-trend-content">
+            <h4 class="market-trend-heading">LATHROP REAL ESTATE MARKET INSIGHTS – AUGUST 2026</h4>
+            <div class="market-trend-date">August 31, 2026</div>
+            <span class="btn-teal">READ MORE</span>
+          </div>
+        </a>
+
+        <!-- Market Trend Card 2: Tracy -->
+        <a href="https://www.instagram.com/p/Dc6c9p_EdEj/" class="market-trend-card">
+          <div class="market-trend-img-wrap">
+            <img src="images/market-trend-2.avif" alt="Tracy, California single-family residential market snapshot for August 2026." class="market-trend-img" loading="lazy">
+          </div>
+          <div class="market-trend-content">
+            <h4 class="market-trend-heading">TRACY REAL ESTATE MARKET INSIGHTS – AUGUST 2026</h4>
+            <div class="market-trend-date">August 31, 2026</div>
+            <span class="btn-teal">READ MORE</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       5. EXCLUSIVE LISTINGS NEWSLETTER BANNER
+       ========================================================================== -->
+  <section id="exclusive-listings-section">
+    <div class="newsletter-wrap">
+      <h2 class="newsletter-title">RECEIVE EXCLUSIVE LISTINGS IN YOUR INBOX.</h2>
+      <p class="newsletter-subtitle">Are you interested in buying a home? Look no further than working with a real estate expert.</p>
+      
+      <form id="newsletterForm" onsubmit="event.preventDefault(); alert('Thank you! You have been subscribed to exclusive listings.');">
+        <div class="newsletter-form-row">
+          <input type="text" class="newsletter-input" placeholder="Name" required>
+          <input type="email" class="newsletter-input" placeholder="Email" required>
+          <button type="submit" class="newsletter-submit-btn">SUBMIT</button>
+        </div>
+        
+        <div class="newsletter-disclaimer">
+          <input type="checkbox" id="newsletterConsent" required>
+          <label for="newsletterConsent">
+            I agree and consent to be contacted by Lulu Logan Group and Just 1 Real Estate via call, email and text for real estate services and to receive Customer service, promotional, and marketing SMS. To Opt Out, you can reply 'stop' at any time or reply 'help' for assistance. You can also click the unsubscribe link in the emails. Message and data rates may apply. Message Frequency may vary. Consent is not a condition of purchase of any goods or services. You may also visit our <a href="https://just1realestate.com/terms-and-conditions" target="_blank" rel="noreferrer noopener">terms of use and Privacy Policy</a>.
+          </label>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       6. WORK WITH US PARALLAX SECTION
+       ========================================================================== -->
+  <section id="featured-workwithus">
+    <div class="workwithus-content">
+      <h2 class="workwithus-title">WORK WITH US</h2>
+      <p class="workwithus-desc">
+        A modern real estate experience built on strategy, boutique service, and <br class="br-desktop">a connected network of professionals.
+      </p>
+      <a href="contact-us.html" class="workwithus-btn">CONTACT US</a>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       7. GLOBAL FOOTER
+       ========================================================================== -->
+  <footer id="global-footer">
+    <div class="container footer-container">
+      
+      <!-- Upper Section: 50% / 50% Split Grid -->
+      <div class="footer-info-wrap">
+        
+        <!-- Left: Agent / Group Contact -->
+        <div class="footer-contact-col">
+          <h3 class="footer-brand-title">Lulu Logan Group</h3>
+          <div class="footer-contact-details">
+            <div class="footer-contact-item">
+              <span class="label">EMAIL</span>
+              <a href="mailto:office@just1realestate.com">OFFICE@JUST1REALESTATE.COM</a>
+            </div>
+            <div class="footer-contact-item">
+              <span class="label">PHONE NUMBER</span>
+              <a href="tel:6692220704">(669) 222-0704</a>
+            </div>
+            <div class="footer-contact-item">
+              <span class="label">ADDRESS</span>
+              <span>2181 N TRACY BLVD #275<br>TRACY, CA 95376</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Newsletter Signup -->
+        <div class="footer-newsletter-col">
+          <div class="footer-newsletter-title">SIGN UP FOR EXCLUSIVE NEWS</div>
+          <form class="footer-newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed to exclusive news!');">
+            <div class="footer-input-wrap">
+              <input type="email" placeholder="EMAIL ADDRESS" required class="footer-input-underline">
+            </div>
+            <div class="footer-disclaimer-wrap" style="display: flex; align-items: flex-start; gap: 8px; margin-top: 10px;">
+              <input type="checkbox" id="footerConsent" required style="margin-top: 3px; accent-color: var(--accent);">
+              <label for="footerConsent" class="footer-disclaimer-text">
+                I agree and consent to be contacted by Lulu Logan Group and Just 1 Real Estate via call, email and text for real estate services and to receive Customer service, promotional, and marketing SMS. To Opt Out, you can reply 'stop' at any time or reply 'help' for assistance. You can also click the unsubscribe link in the emails. Message and data rates may apply. Message Frequency may vary. Consent is not a condition of purchase of any goods or services. You may also visit our <a href="https://just1realestate.com/terms-and-conditions" target="_blank" rel="noreferrer noopener" style="text-decoration: underline; color: inherit;">terms of use and Privacy Policy</a>.
+              </label>
+            </div>
+            <button type="submit" class="btn-teal footer-newsletter-btn">SUBSCRIBE</button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Compliance & Brokerage Details -->
+      <div class="footer-compliance-row">
+        <div class="footer-logos-wrap">
+          <img src="images/realtor-logo.png" alt="Realtor Logo" class="footer-realtor-logo" onerror="this.style.display='none'">
+          <img src="images/equal-housing-logo.png" alt="Equal Housing Opportunity" class="footer-realtor-logo" onerror="this.style.display='none'">
+        </div>
+        <p class="footer-disclaimer-lead">
+          All information is deemed reliable but not guaranteed and should be independently reviewed and verified.
+        </p>
+        <div class="footer-brokerage-info" style="font-size: 13px; line-height: 1.8;">
+          <p>Just 1 Real Estate</p>
+          <p>Lulu Logan | DRE #01452747</p>
+          <p>Broker: Grobecker Holland International</p>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="footer-bottom-bar">
+        <div class="footer-credits">
+          Real Estate Website Design by <a href="https://www.luxurypresence.com" target="_blank" rel="noopener" style="text-decoration: underline;">Luxury Presence</a>
+        </div>
+        <div class="footer-copyright">
+          Copyright &copy; 2026 | <a href="#" style="text-decoration: underline;">Privacy Policy</a> | <a href="#" style="text-decoration: underline;">Sitemap</a>
+        </div>
+        <div class="footer-social-links">
+          <a href="#" class="footer-social-btn" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          </a>
+          <a href="#" class="footer-social-btn" aria-label="YouTube">
+            <svg viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+          </a>
+          <a href="#" class="footer-social-btn" aria-label="Zillow">
+            <svg viewBox="0 0 24 24"><path d="M12 3l10 9h-3v8h-5v-6h-4v6h-5v-8h-3l10-9z"/></svg>
+          </a>
+          <a href="#" class="footer-social-btn" aria-label="TikTok">
+            <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31 0 2.6.32 3.73.93 1.13.61 2.08 1.48 2.76 2.53.02.03.04.06.05.09.01.03.02.06.02.09v3.08c0 .16-.06.31-.18.42s-.27.18-.43.18h-.12c-1.34-.1-2.65-.54-3.8-1.28v10.43c0 2.01-.73 3.94-2.07 5.44-1.33 1.5-3.17 2.41-5.18 2.56-1.01.08-2.03-.07-2.98-.44s-1.8-1-2.48-1.78c-.68-.78-1.18-1.71-1.46-2.72-.28-1.01-.32-2.08-.1-3.1.22-1.02.72-1.97 1.43-2.74.72-.77 1.62-1.33 2.63-1.63 1.01-.3 2.08-.34 3.1-.1.17.04.32.14.41.28s.13.31.11.48l-.48 2.87c-.02.14-.1.27-.22.35-.12.08-.27.11-.42.08-.6-.11-1.23-.05-1.79.16-.57.21-1.04.6-1.36 1.11-.32.51-.46 1.12-.39 1.73.06.6.33 1.17.76 1.6.43.43.99.71 1.6.8.6.09 1.22-.03 1.75-.33.53-.3.95-.76 1.2-1.32.25-.56.33-1.19.23-1.81V.64c0-.16.06-.32.18-.44.12-.12.27-.18.44-.18h2.95z"/></svg>
+          </a>
+          <a href="#" class="footer-social-btn" aria-label="Google">
+            <svg viewBox="0 0 24 24"><path d="M12.24 10.285V14.4h6.806c-.275 1.765-2.056 5.174-6.806 5.174-4.095 0-7.439-3.389-7.439-7.574s3.345-7.574 7.439-7.574c2.33 0 3.891.989 4.785 1.849l3.254-3.138C18.189 1.186 15.479 0 12.24 0c-6.635 0-12 5.365-12 12s5.365 12 12 12c6.926 0 11.52-4.869 11.52-11.726 0-.788-.085-1.39-.189-1.989H12.24z"/></svg>
+          </a>
+        </div>
+      </div>
+      
+      <div style="text-align: center; margin-top: 30px; font-size: 11px; color: #999999;">
+        <a href="#" style="color: inherit; text-decoration: none;">Your Privacy Choices</a>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       8. FLOATING BUTTONS & MODALS
+       ========================================================================== -->
+  <!-- Contact Us Floating Button (Bottom Left) -->
+  <button class="mobile-contact-pill" id="mobileContactBtn" aria-label="Contact Us">
+    CONTACT US &#9652;
+  </button>
+
+  <!-- Accessibility Floating Button (Bottom Right) -->
+  <button class="accessibility-floating-btn" id="accessibilityBtn" aria-label="Accessibility options" onclick="alert('Accessibility preferences');">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="4" r="2"/>
+      <path d="M19 13v-2c-1.54.02-3.09-.75-4.07-1.83l-1.29-1.43c-.17-.19-.38-.34-.62-.44-.45-.2-.96-.2-1.41 0-.24.1-.45.25-.62.44L9.7 9.17C8.72 10.25 7.17 11.02 5.63 11v2c1.94.02 3.79-.86 5.07-2.14L11 11.16V16l-2.45 4.36 1.74.98L12.5 17.5l2.21 3.84 1.74-.98L14 16v-4.84l.3-.3c1.28 1.28 3.13 2.16 5.07 2.14z"/>
+    </svg>
+  </button>
+
+  <!-- Contact Us Modal -->
+  <div class="modal-overlay" id="contactModal">
+    <div class="modal-card">
+      <button class="modal-close-btn" id="contactModalClose">&times;</button>
+      <h3 class="modal-title">LEAVE A MESSAGE</h3>
+      <form id="contactForm" onsubmit="event.preventDefault(); document.getElementById('contactFormFields').style.display='none'; document.getElementById('contactSuccessState').style.display='block';">
+        <div id="contactFormFields">
+          <div class="modal-input-wrap">
+            <label for="contactName" class="modal-input-label">FULL NAME *</label>
+            <input type="text" id="contactName" required class="modal-input-underline">
+          </div>
+          <div class="modal-input-wrap">
+            <label for="contactEmail" class="modal-input-label">EMAIL *</label>
+            <input type="email" id="contactEmail" required class="modal-input-underline">
+          </div>
+          <div class="modal-input-wrap">
+            <label for="contactPhone" class="modal-input-label">PHONE *</label>
+            <input type="tel" id="contactPhone" required class="modal-input-underline">
+          </div>
+          <div class="modal-input-wrap">
+            <label for="contactInterest" class="modal-input-label">INTERESTED IN *</label>
+            <select id="contactInterest" class="modal-select-field" required>
+              <option value="" disabled selected>Select an option</option>
+              <option value="Selling & Buying">Selling &amp; Buying</option>
+              <option value="Selling">Selling</option>
+              <option value="Buying">Buying</option>
+              <option value="Renting">Renting</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="modal-input-wrap">
+            <label for="contactMessage" class="modal-input-label">MESSAGE</label>
+            <textarea id="contactMessage" rows="3" class="modal-input-underline" style="resize: vertical;"></textarea>
+          </div>
+          <div class="modal-consent-wrap">
+            <input type="checkbox" id="contactConsent" required>
+            <label for="contactConsent">
+              I agree and consent to be contacted by Lulu Logan Group and Just 1 Real Estate via call, email, or text. Consent is not a condition of purchase. Message and data rates may apply.
+            </label>
+          </div>
+          <button type="submit" class="modal-submit-btn">SUBMIT</button>
+        </div>
+        <div class="modal-success-state" id="contactSuccessState" style="display: none;">
+          <div class="success-icon">&#10003;</div>
+          <h3>THANK YOU</h3>
+          <p>Your message has been received. A member of the Lulu Logan Group will be in touch with you shortly.</p>
+          <button type="button" class="btn-teal" style="margin-top: 20px;" onclick="document.getElementById('contactModal').classList.remove('open');">CLOSE</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Cookie Consent Bar -->
+  <div id="cookieConsentBanner" class="cookie-consent-bar" role="dialog" aria-label="Cookie Consent">
+    <div class="cookie-consent-container">
+      <div class="cookie-consent-content">
+        <span style="font-weight: 600;">We value your privacy.</span>
+        <span>We use cookies to enhance your experience. By continuing, you agree to our <a href="#" style="color: #fff; text-decoration: underline;">Privacy Policy</a>.</span>
+      </div>
+      <div class="cookie-consent-actions">
+        <button type="button" class="cookie-btn" onclick="document.getElementById('cookieConsentBanner').style.display='none';">Reject non-essential</button>
+        <button type="button" class="cookie-btn cookie-btn-accept" onclick="document.getElementById('cookieConsentBanner').style.display='none';">Accept all</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Interactions -->
+  <script>
+    // Header Scroll Effect
+    const navbar = document.getElementById('global-navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Side-menu toggle
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const sideMenu = document.getElementById('global-sidemenu');
+    const sideMenuClose = document.getElementById('sideMenuClose');
+    const sideMenuOverlay = document.getElementById('sideMenuOverlay');
+
+    function openSideMenu() {
+      sideMenu.classList.add('open');
+      sideMenuOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeSideMenu() {
+      sideMenu.classList.remove('open');
+      sideMenuOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    if (hamburgerBtn) hamburgerBtn.addEventListener('click', openSideMenu);
+    if (sideMenuClose) sideMenuClose.addEventListener('click', closeSideMenu);
+    if (sideMenuOverlay) sideMenuOverlay.addEventListener('click', closeSideMenu);
+
+    // Contact Modal Toggle
+    const contactModal = document.getElementById('contactModal');
+    const contactModalClose = document.getElementById('contactModalClose');
+    const mobileContactBtn = document.getElementById('mobileContactBtn');
+
+    function openContactModal() {
+      contactModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeContactModal() {
+      contactModal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    if (mobileContactBtn) mobileContactBtn.addEventListener('click', openContactModal);
+    if (contactModalClose) contactModalClose.addEventListener('click', closeContactModal);
+    if (contactModal) {
+      contactModal.addEventListener('click', (e) => {
+        if (e.target === contactModal) closeContactModal();
+      });
+    }
+
+    // Attach open modal to any CONTACT US buttons that aren't nav links
+    document.querySelectorAll('a, button').forEach(el => {
+      const text = el.textContent.trim().toUpperCase();
+      if ((text === 'CONTACT US' || text === 'LEAVE A MESSAGE' || text === 'WORK WITH US') && !el.classList.contains('nav-link') && el !== hamburgerBtn && el !== sideMenuClose) {
+        el.addEventListener('click', (e) => {
+          if (el.getAttribute('href') === 'contact-us.html' || el.getAttribute('href') === '#') {
+            e.preventDefault();
+            openContactModal();
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
