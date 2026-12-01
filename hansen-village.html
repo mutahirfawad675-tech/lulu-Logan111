@@ -8435,7 +8435,7 @@ footer .social-icon-circle svg,
 footer .row,
 footer .col,
 footer [class*="bottom"],
-footer [class*="copyright"] {
+footer .footer-right-col {
   width: 100% !important;
   max-width: 100% !important;
   flex: 1 1 100% !important;
@@ -8447,27 +8447,33 @@ footer [class*="copyright"] {
   margin-left: auto !important;
   margin-right: auto !important;
 }
-footer ul.lp-socials {
+footer .footer-copyright-links,
+footer .copyright-links,
+footer .footer-legal-links {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  white-space: nowrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: auto !important;
+  margin: 0 auto 10px !important;
+  gap: 6px !important;
+}
+footer ul.lp-socials,
+footer .social-icons-row,
+footer .footer-social-row {
   display: flex !important;
   flex-direction: row !important;
   justify-content: center !important;
   align-items: center !important;
   width: 100% !important;
-  margin: 8px auto !important;
+  margin: 4px auto !important;
   padding: 0 !important;
-}
-
-footer .footer-right-col .footer-copyright-links,
-footer .footer-copyright-links,
-footer .copyright-links {
-  flex-direction: row !important;
-  white-space: nowrap !important;
-  justify-content: center !important;
-  align-items: center !important;
-  gap: 6px !important;
 }
 </style>
 </body></html>
+
 
 
 
