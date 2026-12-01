@@ -3018,7 +3018,7 @@ li {
         Your path to clarity begins with a conversation. Whether you're exploring neighborhoods, preparing to tour, or ready to write your first offer, our<br class="br-desktop"> advisors are here to guide you with strategy and support.
       </p>
       <div class="buying-ready-buttons">
-        <a href="contact-us.html" class="btn-white-teal">SCHEDULE A CONSULTATION</a>
+        <a href="#" class="btn-white-teal" data-open-full-contact="true">SCHEDULE A CONSULTATION</a>
         <a href="buying-home-search.html" class="btn-dark-outline">START YOUR HOME SEARCH</a>
       </div>
     </div>
@@ -3827,12 +3827,13 @@ li {
   inset: 0;
   width: 100vw;
   height: 100vh;
-  background-color: #ffffff;
+  background: linear-gradient(135deg, #141414 0%, #0a0a0a 50%, #161616 100%);
+  color: #ffffff;
   z-index: 99999;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 40px 24px;
+  padding: 48px 24px;
   box-sizing: border-box;
   opacity: 0;
   visibility: hidden;
@@ -3849,53 +3850,124 @@ li {
   right: 32px;
   background: none;
   border: none;
-  color: #222222;
+  color: #ffffff;
   cursor: pointer;
   padding: 8px;
   line-height: 1;
 }
 .fsc-inner {
   width: 100%;
-  max-width: 680px;
+  max-width: 920px;
   text-align: center;
+  margin: auto;
 }
 .fsc-title {
   font-family: 'Tenor Sans', serif;
-  font-size: 38px;
+  font-size: 40px;
   font-weight: 400;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: #111111;
-  margin: 0 0 14px;
+  color: #ffffff;
+  margin: 0 0 12px;
 }
 .fsc-sub {
   font-family: 'Montserrat', sans-serif;
-  font-size: 14px;
-  color: #555555;
-  margin: 0 0 36px;
+  font-size: 13px;
+  color: #d0d0d0;
+  margin: 0 0 32px;
+  line-height: 1.6;
 }
-.fsc-grid {
+.fsc-info-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  margin-bottom: 20px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 26px;
 }
-.fsc-input, .fsc-textarea {
+.fsc-info-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #cccccc;
+  margin-bottom: 6px;
+}
+.fsc-info-val, .fsc-info-val a {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  color: #ffffff;
+  text-decoration: underline;
+  line-height: 1.6;
+}
+.fsc-info-val.no-under {
+  text-decoration: none;
+}
+.fsc-socials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 34px;
+}
+.fsc-social-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #3BB9CA;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+.fsc-social-btn svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+}
+.fsc-inputs-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 26px;
+  text-align: left;
+}
+.fsc-field-label {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #e0e0e0;
+  margin-bottom: 8px;
+}
+.fsc-input {
   width: 100%;
   border: none;
-  border-bottom: 1px solid #888888;
+  border-bottom: 1px solid #666666;
   background: transparent;
-  padding: 10px 2px;
+  padding: 8px 2px;
   font-family: 'Montserrat', sans-serif;
   font-size: 14px;
-  color: #222222;
+  color: #ffffff;
   outline: none;
   box-sizing: border-box;
 }
-.fsc-textarea {
-  resize: vertical;
-  min-height: 90px;
+.fsc-message-wrap {
+  text-align: left;
   margin-bottom: 24px;
+}
+.fsc-textarea {
+  width: 100%;
+  border: 1px solid #666666;
+  background: transparent;
+  padding: 12px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  color: #ffffff;
+  outline: none;
+  box-sizing: border-box;
+  min-height: 110px;
+  resize: vertical;
 }
 .fsc-submit {
   background-color: #3BB9CA;
@@ -3906,14 +3978,14 @@ li {
   font-weight: 600;
   letter-spacing: 2px;
   text-transform: uppercase;
-  padding: 16px 48px;
+  padding: 16px 52px;
   cursor: pointer;
 }
 .fsc-submit:hover {
   background-color: #2da1b1;
 }
-@media (max-width: 640px) {
-  .fsc-grid { grid-template-columns: 1fr; }
+@media (max-width: 768px) {
+  .fsc-info-row, .fsc-inputs-row { grid-template-columns: 1fr; }
   .fsc-title { font-size: 28px; }
 }
 </style>
@@ -3926,18 +3998,48 @@ li {
     </svg>
   </button>
   <div class="fsc-inner">
-    <h2 class="fsc-title">CONTACT US</h2>
-    <p class="fsc-sub">Connect with Lulu Logan Group &amp; Just 1 Real Estate — we'd love to hear from you.</p>
+    <h2 class="fsc-title">CONTACT DETAILS</h2>
+    <p class="fsc-sub">Lulu Logan Group, powered by Just 1 Real Estate<br>Lulu Logan | CA DRE# 01452747</p>
+    <div class="fsc-info-row">
+      <div>
+        <div class="fsc-info-label">PHONE</div>
+        <div class="fsc-info-val"><a href="tel:6692220704">(669) 222-0704</a></div>
+      </div>
+      <div>
+        <div class="fsc-info-label">ADDRESS</div>
+        <div class="fsc-info-val no-under">2181 N TRACY BLVD #275<br>TRACY, CA 95376</div>
+      </div>
+      <div>
+        <div class="fsc-info-label">EMAIL</div>
+        <div class="fsc-info-val"><a href="mailto:office@just1realestate.com">OFFICE@JUST1REALESTATE.COM</a></div>
+      </div>
+    </div>
+    <div class="fsc-socials">
+      <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="fsc-social-btn" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.59 1.59 0 1 0-.02-3.18 1.59 1.59 0 0 0 .02 3.18m1.4 9.74V9.93H5.06v8.57h2.8z"/></svg></a>
+      <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="fsc-social-btn" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M21.58 7.19a2.5 2.5 0 0 0-1.76-1.77C18.26 5 12 5 12 5s-6.26 0-7.82.42A2.5 2.5 0 0 0 2.42 7.19C2 8.75 2 12 2 12s0 3.25.42 4.81a2.5 2.5 0 0 0 1.76 1.77C5.74 19 12 19 12 19s6.26 0 7.82-.42a2.5 2.5 0 0 0 1.76-1.77C22 15.25 22 12 22 12s0-3.25-.42-4.81zM10 15V9l5.2 3-5.2 3z"/></svg></a>
+      <a href="https://www.zillow.com" target="_blank" rel="noopener noreferrer" class="fsc-social-btn" aria-label="Zillow"><svg viewBox="0 0 24 24"><path d="M12 3L2 12h3v8h14v-8h3L12 3zm0 4.5l5 4.5v6H7v-6l5-4.5z"/></svg></a>
+      <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="fsc-social-btn" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.6 5.82s.51.5 0 0A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg></a>
+      <a href="https://www.google.com" target="_blank" rel="noopener noreferrer" class="fsc-social-btn" aria-label="Google"><svg viewBox="0 0 24 24"><path d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z"/></svg></a>
+    </div>
     <form id="fullScreenContactForm">
-      <div class="fsc-grid">
-        <input type="text" class="fsc-input" placeholder="First Name" required>
-        <input type="text" class="fsc-input" placeholder="Last Name" required>
+      <div class="fsc-inputs-row">
+        <div>
+          <label class="fsc-field-label">NAME</label>
+          <input type="text" class="fsc-input" required>
+        </div>
+        <div>
+          <label class="fsc-field-label">EMAIL</label>
+          <input type="email" class="fsc-input" required>
+        </div>
+        <div>
+          <label class="fsc-field-label">PHONE</label>
+          <input type="tel" class="fsc-input">
+        </div>
       </div>
-      <div class="fsc-grid">
-        <input type="email" class="fsc-input" placeholder="Email" required>
-        <input type="tel" class="fsc-input" placeholder="Phone Number">
+      <div class="fsc-message-wrap">
+        <label class="fsc-field-label">MESSAGE</label>
+        <textarea class="fsc-textarea" required></textarea>
       </div>
-      <textarea class="fsc-textarea" placeholder="Message" required></textarea>
       <button type="submit" class="fsc-submit">SUBMIT</button>
     </form>
   </div>
@@ -3980,6 +4082,7 @@ li {
 </script>
 </body>
 </html>
+
 
 
 
