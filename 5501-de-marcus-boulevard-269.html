@@ -5129,6 +5129,25 @@ footer .form-col--socials {
   margin-top: 8px !important;
 }
 </style>
+<script id="jn-contact-fullpage">
+(function () {
+  document.addEventListener('click', function (e) {
+    var el = e.target && e.target.closest ? e.target.closest('a, button, [data-open-contact-modal], [data-open-modal="contact"], #floatingContactBtn, .floating-contact-btn') : null;
+    if (!el) return;
+    var text = (el.textContent || '').replace(/[\^▾▼›»]/g, '').trim().toLowerCase();
+    var isContactBtn = el.hasAttribute('data-open-contact-modal') ||
+      el.getAttribute('data-open-modal') === 'contact' ||
+      el.id === 'floatingContactBtn' ||
+      el.classList.contains('floating-contact-btn') ||
+      text === 'contact us';
+    if (isContactBtn) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      window.location.href = 'contact-us.html';
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>
 
