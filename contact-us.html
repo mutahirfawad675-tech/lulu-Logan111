@@ -1445,7 +1445,8 @@ li {
 footer .bottom-row,
 footer .footer-bottom,
 footer .lp-footer__bottom,
-footer .footer__bottom {
+footer .footer__bottom,
+footer .footer-bottom-bar {
   width: 100% !important;
   max-width: 100% !important;
   margin-left: auto !important;
@@ -1465,7 +1466,8 @@ footer .footer-bottom-right,
 .copyright-links,
 footer .copyright-links,
 footer .copyright,
-footer .bottom-copyright {
+footer .bottom-copyright,
+footer .footer__copyright {
   order: 1 !important;
   flex: 1 1 100% !important;
   width: 100% !important;
@@ -1499,20 +1501,25 @@ footer .footer-social,
 .footer-social-row,
 footer .footer-social-row,
 footer .social-icons,
+footer ul.lp-socials,
 footer .lp-socials {
   order: 2 !important;
   width: 100% !important;
   display: flex !important;
   justify-content: center !important;
   align-items: center !important;
-  margin: 0 auto !important;
+  margin: 4px auto 0 !important;
+  padding: 0 !important;
   gap: 8px !important;
+  list-style: none !important;
 }
 .social-icon-circle,
 footer .social-icon-circle,
-.social-teal-btn {
+.social-teal-btn,
+footer .lp-socials__link {
   width: 24px !important;
   height: 24px !important;
+  font-size: 11px !important;
 }
 .social-icon-circle svg,
 footer .social-icon-circle svg,
@@ -1531,6 +1538,7 @@ footer .social-icon-circle svg,
 </style>
 </body>
 </html>
+
 
 
 
