@@ -1050,6 +1050,37 @@ button, input, textarea, select {
   min-width: 0;
   text-align: center;
   box-sizing: border-box;
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.team-learn-more {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  transform: translate(-50%, 6px);
+  width: 78%;
+  background-color: #ffffff;
+  color: #3BB9CA;
+  font-family: var(--primary-font, 'Montserrat', sans-serif);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 15px 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 3;
+}
+
+.team-card:hover .team-learn-more {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
 
 .team-img-wrap {
@@ -4515,97 +4546,97 @@ button, input, textarea, select {
         
         <div class="carousel-track-wrapper">
           <div class="team-carousel-track" id="teamCarouselTrack">
-            
-            <div class="team-card">
+
+            <a href="lorna-quitoriano.html" class="team-card">
               <div class="team-img-wrap">
                 <img src="images/lorna.jpg" alt="Lorna C">
+                <div class="team-learn-more">LEARN MORE</div>
               </div>
               <h5 class="team-name">LORNA C</h5>
               <p class="team-role">Sr. Partner, Capital &amp; Finance</p>
               <p class="team-company">Just 1 Network</p>
-            </div>
-
-            <div class="team-card">
+            </a>
+            <a href="brian-f.html" class="team-card">
               <div class="team-img-wrap logo-card">
                 <img src="images/card-logo.jpg" alt="Just 1 Real Estate">
+                <div class="team-learn-more">LEARN MORE</div>
               </div>
               <h5 class="team-name">BRIAN F</h5>
               <p class="team-role">Project Manager</p>
               <p class="team-company">Just 1 Network</p>
-            </div>
-
-            <div class="team-card">
+            </a>
+            <a href="areeba-i.html" class="team-card">
               <div class="team-img-wrap logo-card">
                 <img src="images/card-logo.jpg" alt="Just 1 Real Estate">
+                <div class="team-learn-more">LEARN MORE</div>
               </div>
               <h5 class="team-name">AREEBA I.</h5>
               <p class="team-role">Marketing Manager</p>
               <p class="team-company">Just 1 Network</p>
-            </div>
-
-            <div class="team-card">
+            </a>
+            <a href="victor.html" class="team-card">
               <div class="team-img-wrap">
                 <img src="images/victor.jpg" alt="Victor">
+                <div class="team-learn-more">LEARN MORE</div>
               </div>
               <h5 class="team-name">VICTOR</h5>
               <p class="team-role">Director</p>
               <p class="team-company">Just 1 Network</p>
-            </div>
-
-            <div class="team-card">
+            </a>
+            <a href="brian-h.html" class="team-card">
               <div class="team-img-wrap">
                 <img src="images/brian-h.jpg" alt="Brian H">
+                <div class="team-learn-more">LEARN MORE</div>
               </div>
               <h5 class="team-name">BRIAN H</h5>
               <p class="team-role">Field Operations Manager</p>
               <p class="team-company">Just 1 Network</p>
-            </div>
-
-            <div class="team-card">
+            </a>
+            <a href="agent-alex.html" class="team-card">
               <div class="team-img-wrap">
                 <img src="images/agent-alex.jpg" alt="Agent Alex">
+                <div class="team-learn-more">LEARN MORE</div>
               </div>
               <h5 class="team-name">AGENT ALEX</h5>
               <p class="team-role">Digital Assistant (AI)</p>
               <p class="team-company">Luxury Presence</p>
-            </div>
-
-            <div class="team-card">
+            </a>
+            <a href="agent-aley.html" class="team-card">
               <div class="team-img-wrap">
                 <img src="images/agent-aley.jpg" alt="Agent Aley">
+                <div class="team-learn-more">LEARN MORE</div>
               </div>
               <h5 class="team-name">AGENT ALEY</h5>
               <p class="team-role">Digital Assistant</p>
               <p class="team-company">Just 1 Network</p>
-            </div>
-
-            <div class="team-card">
+            </a>
+            <a href="sunainah-i.html" class="team-card">
               <div class="team-img-wrap">
                 <img src="images/sunainah.jpg" alt="Sunainah I">
+                <div class="team-learn-more">LEARN MORE</div>
               </div>
               <h5 class="team-name">SUNAINAH I</h5>
               <p class="team-role">Client Experience Coord.</p>
               <p class="team-company">Just 1 Network</p>
-            </div>
-
-            <div class="team-card">
+            </a>
+            <a href="jessica-halloway.html" class="team-card">
               <div class="team-img-wrap">
                 <img src="images/jessica.jpg" alt="Jessica H">
+                <div class="team-learn-more">LEARN MORE</div>
               </div>
               <h5 class="team-name">JESSICA H</h5>
               <p class="team-role">Project Assistant</p>
               <p class="team-company">Just 1 Network</p>
-            </div>
-
-            <div class="team-card">
+            </a>
+            <a href="parmjit-rai.html" class="team-card">
               <div class="team-img-wrap">
                 <img src="images/parmjit.jpg" alt="Parmjit S. Rai">
+                <div class="team-learn-more">LEARN MORE</div>
               </div>
               <h5 class="team-name">PARMJIT S. RAI</h5>
               <p class="team-role">Real Estate Advisor</p>
               <p class="team-company">Just 1 Real Estate</p>
-            </div>
-
+            </a>
           </div>
         </div>
 
@@ -5877,6 +5908,7 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 </body>
 </html>
+
 
 
 
