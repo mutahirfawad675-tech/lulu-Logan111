@@ -489,13 +489,21 @@
       position: relative;
     }
 
+    .team-carousel-viewport {
+      overflow: hidden;
+      width: 100%;
+    }
+
     .team-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      display: flex;
       gap: 18px;
+      transition: transform 0.4s ease-in-out;
     }
 
     .team-card {
+      flex: 0 0 calc((100% - 72px) / 5);
+      width: calc((100% - 72px) / 5);
+      min-width: 0;
       text-align: center;
       position: relative;
     }
@@ -1411,9 +1419,7 @@
       .nav-group-right .nav-item-hamburger {
         display: block;
       }
-      .team-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
+      .team-card { flex: 0 0 calc((100% - 36px) / 3); width: calc((100% - 36px) / 3); }
       .about-just1-grid {
         grid-template-columns: 1fr;
       }
@@ -1427,9 +1433,7 @@
     }
 
     @media (max-width: 768px) {
-      .team-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      .team-card { flex: 0 0 calc((100% - 18px) / 2); width: calc((100% - 18px) / 2); }
       .footer-bottom-row {
         flex-direction: column;
         align-items: center;
@@ -2485,7 +2489,7 @@ li {
       <button class="carousel-nav-btn prev" aria-label="Previous">&lt;</button>
       <button class="carousel-nav-btn next" aria-label="Next">&gt;</button>
 
-      <div class="team-grid">
+      <div class="team-carousel-viewport"><div class="team-grid" id="aboutTeamGrid">
 
         <a href="lorna-quitoriano.html" class="team-card" style="text-decoration: none; color: inherit;">
           <div class="team-card-img-wrap">
@@ -2599,7 +2603,7 @@ li {
         </a>
       </div>
 
-    </div>
+    </div></div>
   </section>
 
   <!-- ==========================================================================
@@ -3423,8 +3427,51 @@ li {
     </div>
   </div>
 
+<script>
+(function() {
+  const grid = document.getElementById('aboutTeamGrid');
+  const prevBtn = document.querySelector('#meet-our-team .carousel-nav-btn.prev, .carousel-nav-btn.prev');
+  const nextBtn = document.querySelector('#meet-our-team .carousel-nav-btn.next, .carousel-nav-btn.next');
+  if (!grid || !prevBtn || !nextBtn) return;
+
+  let index = 0;
+  function getVisibleCount() {
+    if (window.innerWidth <= 768) return 2;
+    if (window.innerWidth <= 1024) return 3;
+    return 5;
+  }
+
+  function update() {
+    const cards = grid.querySelectorAll('.team-card');
+    if (!cards.length) return;
+    const visible = getVisibleCount();
+    const maxIndex = Math.max(0, cards.length - visible);
+    if (index > maxIndex) index = 0;
+    if (index < 0) index = maxIndex;
+    const cardWidth = cards[0].getBoundingClientRect().width + 18;
+    grid.style.transform = 	ranslateX(-px);
+  }
+
+  nextBtn.addEventListener('click', function() {
+    const cards = grid.querySelectorAll('.team-card');
+    const maxIndex = Math.max(0, cards.length - getVisibleCount());
+    index = index >= maxIndex ? 0 : index + 1;
+    update();
+  });
+
+  prevBtn.addEventListener('click', function() {
+    const cards = grid.querySelectorAll('.team-card');
+    const maxIndex = Math.max(0, cards.length - getVisibleCount());
+    index = index <= 0 ? maxIndex : index - 1;
+    update();
+  });
+
+  window.addEventListener('resize', update);
+})();
+</script>
 </body>
 </html>
+
 
 
 
