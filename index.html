@@ -4274,6 +4274,155 @@ button, input, textarea, select {
     font-size: 21px !important;
   }
 }
+/* Full-Screen Receive Exclusive Listings Popup */
+#inboxListingsModal {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #ffffff;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  box-sizing: border-box;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+#inboxListingsModal.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.inbox-modal-close {
+  position: absolute;
+  top: 28px;
+  right: 32px;
+  background: none;
+  border: none;
+  color: #222222;
+  cursor: pointer;
+  padding: 8px;
+  line-height: 1;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.inbox-modal-close:hover {
+  transform: rotate(90deg);
+  opacity: 0.7;
+}
+
+.inbox-modal-inner {
+  width: 100%;
+  max-width: 780px;
+  text-align: center;
+}
+
+.inbox-modal-title {
+  font-family: 'Tenor Sans', 'Cinzel', serif;
+  font-size: 38px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #111111;
+  margin: 0 0 18px;
+  line-height: 1.2;
+}
+
+.inbox-modal-subtitle {
+  font-family: var(--primary-font, 'Montserrat', sans-serif);
+  font-size: 14px;
+  font-weight: 400;
+  color: #555555;
+  margin: 0 0 42px;
+  line-height: 1.6;
+}
+
+.inbox-modal-form-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.inbox-modal-input {
+  flex: 1;
+  border: none;
+  border-bottom: 1px solid #888888;
+  background: transparent;
+  padding: 10px 2px;
+  font-family: var(--primary-font, 'Montserrat', sans-serif);
+  font-size: 14px;
+  color: #222222;
+  outline: none;
+  border-radius: 0;
+  transition: border-color 0.25s ease;
+}
+
+.inbox-modal-input::placeholder {
+  color: #999999;
+}
+
+.inbox-modal-input:focus {
+  border-bottom-color: #3BB9CA;
+}
+
+.inbox-modal-submit {
+  background-color: #3BB9CA;
+  color: #ffffff;
+  border: none;
+  font-family: var(--primary-font, 'Montserrat', sans-serif);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 16px 46px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.25s ease;
+}
+
+.inbox-modal-submit:hover {
+  background-color: #2da1b1;
+}
+
+.inbox-modal-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  text-align: left;
+  font-family: var(--primary-font, 'Montserrat', sans-serif);
+  font-size: 12px;
+  line-height: 1.65;
+  color: #666666;
+}
+
+.inbox-modal-consent input[type="checkbox"] {
+  margin-top: 3px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.inbox-modal-consent a {
+  color: #555555;
+  text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+  .inbox-modal-title {
+    font-size: 26px;
+  }
+  .inbox-modal-form-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .inbox-modal-submit {
+    width: 100%;
+  }
+}
 </style>
 </head>
 <body>
@@ -4819,7 +4968,7 @@ button, input, textarea, select {
     <div class="inbox-banner-content">
       <h2>RECEIVE LISTINGS IN YOUR INBOX</h2>
       <p>For exclusive news and market updates sign up for our newsletter.</p>
-      <a href="#global-footer" class="inbox-signup-btn">SIGN UP</a>
+      <button type="button" class="inbox-signup-btn" id="openInboxModalBtn">SIGN UP</button>
     </div>
   </section>
 
@@ -5903,8 +6052,74 @@ document.addEventListener('DOMContentLoaded', () => {
     updateFloatingContact();
   }
 </script>
+  <!-- Full-Screen Receive Exclusive Listings Popup -->
+  <div id="inboxListingsModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="inboxModalTitle">
+    <button type="button" class="inbox-modal-close" id="closeInboxModalBtn" aria-label="Close popup">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <line x1="4" y1="4" x2="20" y2="20"></line>
+        <line x1="20" y1="4" x2="4" y2="20"></line>
+      </svg>
+    </button>
+    <div class="inbox-modal-inner">
+      <h2 class="inbox-modal-title" id="inboxModalTitle">RECEIVE EXCLUSIVE LISTINGS IN YOUR INBOX</h2>
+      <p class="inbox-modal-subtitle">Are you interested in buying a home? Look no further than working with a real estate experts.</p>
+      <form id="inboxModalForm">
+        <div class="inbox-modal-form-row">
+          <input type="text" class="inbox-modal-input" placeholder="Name" required aria-label="Name">
+          <input type="email" class="inbox-modal-input" placeholder="Email" required aria-label="Email">
+          <button type="submit" class="inbox-modal-submit">SUBMIT</button>
+        </div>
+        <div class="inbox-modal-consent">
+          <input type="checkbox" id="inboxModalConsent" required>
+          <label for="inboxModalConsent">
+            I agree and consent to be contacted by Lulu Logan Group and Just 1 Real Estate via call, email and text for real estate services and to receive Customer service, promotional, and marketing SMS. To Opt Out, you can reply &lsquo;stop&rsquo; at any time or reply &lsquo;help&rsquo; for assistance. You can also click the unsubscribe link in the emails. Message and data rates may apply. Message Frequency may vary. Consent is not a condition of purchase of any goods or services. You may also visit our <a href="contact-us.html">terms of use and Privacy Policy</a>.
+          </label>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const modal = document.getElementById('inboxListingsModal');
+      const openBtn = document.getElementById('openInboxModalBtn');
+      const closeBtn = document.getElementById('closeInboxModalBtn');
+      const form = document.getElementById('inboxModalForm');
+
+      function openInboxModal() {
+        if (!modal) return;
+        modal.classList.add('active');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeInboxModal() {
+        if (!modal) return;
+        modal.classList.remove('active');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      if (openBtn) openBtn.addEventListener('click', openInboxModal);
+      if (closeBtn) closeBtn.addEventListener('click', closeInboxModal);
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && modal && modal.classList.contains('active')) {
+          closeInboxModal();
+        }
+      });
+      if (form) {
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          alert('Thank you for subscribing to Receive Exclusive Listings!');
+          form.reset();
+          closeInboxModal();
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
+
 
 
 
