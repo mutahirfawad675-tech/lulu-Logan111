@@ -3778,6 +3778,100 @@ console.log(e);
                 
                 defer></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"d2a8f4b3d65944edb8fcd6ffce49ee5e","spa":2}' crossorigin="anonymous"></script>
+<script>
+(function() {
+  const extraPages = {
+    2: [
+      {
+        quote: "Lulu and her team made our home buying experience in Mountain House effortless. They were patient, knowledgeable, and always available to answer every question we had.",
+        author: "MICHAEL &amp; SARAH T."
+      },
+      {
+        quote: "We sold our home in Tracy above asking price within the first week! Lulu's marketing strategy and attention to detail are unmatched.",
+        author: "DAVID R."
+      },
+      {
+        quote: "From staging to closing, Just 1 Real Estate handled everything with professionalism and care. We couldn't have asked for a better team.",
+        author: "PRIYA &amp; ANIL K."
+      },
+      {
+        quote: "Lulu Logan Group truly goes above and beyond. Their local market expertise in the Tri-Valley helped us find our dream home.",
+        author: "JENNIFER M."
+      }
+    ],
+    3: [
+      {
+        quote: "Working with Just 1 Real Estate was the best decision we made. They guided us through every step of our relocation to Dublin.",
+        author: "ROBERT &amp; ELENA G."
+      },
+      {
+        quote: "Responsive, honest, and deeply committed to their clients. Lulu negotiated terms we didn't even think were possible.",
+        author: "KEVIN L."
+      },
+      {
+        quote: "Our family has bought and sold three homes with Lulu Logan Group. We recommend them to everyone we know in the Central Valley.",
+        author: "MARIA S."
+      },
+      {
+        quote: "Exceptional service from start to finish. They made selling our property stress-free and kept us informed at every milestone.",
+        author: "THOMAS &amp; LINDA B."
+      }
+    ]
+  };
+
+  window.addEventListener('load', function() {
+    const section = document.getElementById('section-26e5086d-9b67-4311-81ef-cbce64ebc363');
+    if (!section) return;
+    const listWrap = section.querySelector('.testimonials__list, .pr_tl_2_items, [data-lp-feed]');
+    const itemsContainer = section.querySelector('.testimonials__items') || (section.querySelector('.testimonials__item') ? section.querySelector('.testimonials__item').parentElement : null);
+    const pagContainer = section.querySelector('.pagination-container');
+    if (!itemsContainer || !pagContainer) return;
+
+    const page1Html = itemsContainer.innerHTML;
+    let currentPage = 1;
+
+    function buildItemHtml(item) {
+      return '<div class="testimonials__item"><div class="author__box js"><div class="testimonials__item-right"><div class="name__position"><div class="author__info"><div class="author__text"><p>' + item.quote + '</p></div><h5 class="lp-h5 author__name">' + item.author + '</h5></div></div></div></div></div>';
+    }
+
+    function renderPage(page) {
+      currentPage = page;
+      if (page === 1) {
+        itemsContainer.innerHTML = page1Html;
+      } else if (extraPages[page]) {
+        itemsContainer.innerHTML = extraPages[page].map(buildItemHtml).join('');
+      }
+      renderPagination();
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderPagination() {
+      let html = '<div class="paginationjs-pages"><ul>';
+      html += '<li class="paginationjs-prev ' + (currentPage <= 1 ? 'disabled' : '') + '"><a href="#" data-page="' + (currentPage - 1) + '">&lsaquo;</a></li>';
+      for (let i = 1; i <= 3; i++) {
+        html += '<li class="paginationjs-page ' + (i === currentPage ? 'active' : '') + '"><a href="#" data-page="' + i + '">' + i + '</a></li>';
+      }
+      html += '<li class="paginationjs-next ' + (currentPage >= 3 ? 'disabled' : '') + '"><a href="#" data-page="' + (currentPage + 1) + '">&rsaquo;</a></li>';
+      html += '</ul></div>';
+      pagContainer.innerHTML = html;
+    }
+
+    pagContainer.addEventListener('click', function(e) {
+      const a = e.target.closest('a[data-page]');
+      if (!a) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const targetPage = parseInt(a.getAttribute('data-page'), 10);
+      if (targetPage >= 1 && targetPage <= 3 && targetPage !== currentPage) {
+        renderPage(targetPage);
+      }
+    }, true);
+
+    renderPagination();
+  });
+})();
+</script>
 </body>
 </html>
+
 
