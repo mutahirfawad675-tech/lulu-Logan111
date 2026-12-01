@@ -2827,8 +2827,7 @@ footer .footer-bottom {
 .footer-bottom-right,
 footer .footer-bottom-right,
 .copyright-links,
-footer .copyright-links,
-.footer-legal-links {
+footer .copyright-links {
   order: 1 !important;
   width: 100% !important;
   display: flex !important;
@@ -2841,14 +2840,21 @@ footer .copyright-links,
   gap: 8px !important;
 }
 .footer-legal-links {
+  display: flex !important;
   flex-direction: row !important;
+  justify-content: center !important;
+  align-items: center !important;
   white-space: nowrap !important;
-  margin-bottom: 10px !important;
+  margin: 0 auto 10px !important;
+  font-size: 10px !important;
+  gap: 6px !important;
 }
 .social-icons-row,
 footer .social-icons-row,
 .footer-social,
-footer .footer-social {
+footer .footer-social,
+.footer-social-row,
+footer .footer-social-row {
   order: 2 !important;
   width: 100% !important;
   display: flex !important;
@@ -2872,6 +2878,7 @@ footer .social-icon-circle svg,
 </style>
 </body>
 </html>
+
 
 
 
